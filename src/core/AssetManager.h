@@ -71,6 +71,14 @@ namespace FileName {
 	constexpr const char* ESPEJOS_INFO = "ESPEJOS_INFO.txt";
 	constexpr const char* CANOURO_INFO = "CANOURO_INFO.txt";
 
+	//Descripcioens aristas diario
+	constexpr const char* ARISTA_0_1 = "ARISTA_LUCES_DE_BOHEMIA_&_CONTEXTO.txt";
+	constexpr const char* ARISTA_0_2 = "ARISTA_LUCES_DE_BOHEMIA_&_ESPERPENTO.txt";
+	constexpr const char* ARISTA_0_3 = "ARISTA_LUCES_DE_BOHEMIA_&_ESPEJOS.txt";
+	constexpr const char* ARISTA_1_4 = "ARISTA_CANOURO_&_CONTEXTO.txt";
+	constexpr const char* ARISTA_2_4 = "ARISTA_CANOURO_&_ESPERPENTO.txt";
+	constexpr const char* ARISTA_2_3 = "ARISTA_ESPERPENTO_&_ESPEJOS.txt";
+
 
 	//Replicar lo de arriba aqui
 	const std::string COLECCION_FILES[] = { TUTORIAL ,TUTEJEMPLO ,LOREMIPSUM,DIALOGUE_BOX_1,DIALOGUE_BOX_2,PLAZA };

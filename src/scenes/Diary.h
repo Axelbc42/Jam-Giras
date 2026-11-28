@@ -15,7 +15,7 @@ enum NodeId {
 
 struct Node
 {
-    bool active = false;
+    bool active = true;
     Vector2 pos{};
     Clickable button{};
 };
@@ -23,6 +23,7 @@ struct Node
 struct Edge
 {
     int nodeA, nodeB;
+    std::string text;
 };
 
 class Diary : public Scene
@@ -41,8 +42,9 @@ public:
 
 private:
     void DrawFrame(const Texture& tex, int frame, int frames, ImVec2 size);
-    Vector2 Center(int id) const { return { nodes[id].pos.x + 25, nodes[id].pos.y + 25 }; }
+    Vector2 Center(int id) const { return { nodes[id].pos.x + NODE_SIZE / 2.0f, nodes[id].pos.y + NODE_SIZE / 2.0f }; }
     void place(NodeId id, float x, float y);
+    bool EdgeHovered(const Edge& e) const;
 
     GameObject _pauseBackground{};
     Texture _diaryTexture{};
@@ -51,12 +53,12 @@ private:
     const int FRAMES = 5;
     static constexpr float FRAME_DURATION = 0.12f;
 
-    float scale = 1.0f;
     int   _animationFrame = 0;
     float _frameTimer = 0.0f;
     bool  _opening = true;
-    bool  _closing = false;
-    float w, h, frameW, frameH;
+    float frameW, frameH;
+    const int NODE_SIZE = 50;
+    Vector2 _mouse;
 
     std::vector<Node> nodes;
     std::vector<Edge> edges;

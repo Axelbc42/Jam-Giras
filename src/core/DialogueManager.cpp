@@ -62,6 +62,13 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::ESPEJOS_INFO, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
 	DialogueManager::Instance()->LoadDialogue(FileName::CANOURO_INFO, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
 
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_1, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_2, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_3, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_1_4, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_3, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_4, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+
 
 	//--- Nombre de los archivos para el debug
 	const int n = sizeof(FileName::COLECCION_FILES) / sizeof(FileName::COLECCION_FILES[0]);
