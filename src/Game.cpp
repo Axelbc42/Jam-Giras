@@ -193,7 +193,9 @@ void Game::draw() //Imp mantener este orden
 	if (!SceneManager::Instance()->IsFading()) {
 		NavigationManager::Instance()->Draw();
 	}
-	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu")
+	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" && 
+		SceneManager::Instance()->GetCurrenSceneName() != "Creditos" &&
+		SceneManager::Instance()->GetLastSceneName() != "Creditos")
 		Inventory::Instance()->Draw();
 
 	DialogueManager::Instance()->Draw();

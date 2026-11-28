@@ -28,7 +28,7 @@ void DialogueManager::Init() {
 	const Rectangle nCenterbox = createDialogueBox(cboxWidth, cboxHeight, centerX - cboxWidth / 2.f, centerY - cboxHeight / 2.f);
 	
 	const float infoBoxWidth = GameConstants::kScreenWidth / 4;
-	const float infoBoxHeight = 140.f;
+	const float infoBoxHeight = 120.f;
 	const Rectangle inventoryInfoBox = createDialogueBox(infoBoxWidth, infoBoxHeight, 20.f, GameConstants::kScreenHeight / 6);
 
 
@@ -52,22 +52,22 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::NPC_1, mainbox, 20.f, WHITE, PINK, BLACK);
 
 	//Pop-ups Inventario
-	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, GOLD, BLACK);
-	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, inventoryInfoBox, 18.f, WHITE, DARKBROWN, BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont);
 
 	//Pop-ups Diario
-	DialogueManager::Instance()->LoadDialogue(FileName::LUCES_DE_BOHEMIA_INFO, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::CONTEXTO_INFO, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::ESPERPENTO_INFO, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::ESPEJOS_INFO, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::CANOURO_INFO, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+	DialogueManager::Instance()->LoadDialogue(FileName::LUCES_DE_BOHEMIA_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::CONTEXTO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ESPERPENTO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ESPEJOS_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::CANOURO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
 
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_1, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_2, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_3, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_1_4, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_3, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_4, diaryInfoBox, 18.f, BLACK, BLANK, BLANK);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_1, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_2, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_3, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_1_4, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_3, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_4, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
 
 
 	//--- Nombre de los archivos para el debug
