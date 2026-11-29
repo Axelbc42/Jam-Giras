@@ -40,7 +40,6 @@ void PlazaScene::Init()
 		_diary->ResetCallbacks();
 		_diary->AddCallback(abrirDiario);
 	});
-	_diary->SetActive(false);
 
 	Adopt(_diary);
 
@@ -71,7 +70,7 @@ void PlazaScene::OnEnter()
 		if (Inventory::Instance()->isItemAtInventory(_diary)) 
 			return;
 
-		_diary->SetActive(false);
+		_diary->SetActive(!pendingTutorial);
 	}
 	else {
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_NOCHE));
