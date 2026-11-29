@@ -49,7 +49,9 @@ void PlazaScene::Init()
 
 	//Dialogos del tutorial.
 	DialogueManager::Instance()->SetNext(FileName::DIALOGUE_BOX_1, FileName::DIALOGUE_BOX_2);
-	DialogueManager::Instance()->SetNext(FileName::DIALOGUE_BOX_2, FileName::PLAZA);
+	DialogueManager::Instance()->SetNext(FileName::DIALOGUE_BOX_2, FileName::INTRO_1);
+	DialogueManager::Instance()->SetNext(FileName::INTRO_1, FileName::INTRO_2);
+	DialogueManager::Instance()->SetNext(FileName::INTRO_2, FileName::INTRO_3);
 }
 
 void PlazaScene::OnEnter()

@@ -67,6 +67,9 @@ namespace FileName {
 	constexpr const char* TUTORIAL = "Tutoriales/Tutorial.txt";
 	constexpr const char* TUTEJEMPLO = "Tutoriales/Tutorial2.txt";
 	constexpr const char* LOREMIPSUM = "Tutoriales/Lorem.txt";
+	constexpr const char* INTRO_1 = "Tutoriales/INTRO_1.txt";
+	constexpr const char* INTRO_2 = "Tutoriales/INTRO_2.txt";
+	constexpr const char* INTRO_3 = "Tutoriales/INTRO_3.txt";
 
 	//DIALOGOS
 	constexpr const char* DIALOGUE_BOX_1 = "Tutoriales/Cuadros de Texto 1.txt";

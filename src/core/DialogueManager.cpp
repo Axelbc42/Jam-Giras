@@ -20,18 +20,9 @@ void DialogueManager::Init() {
 	const float mboxHeight = 140.f;
 	const Rectangle mainbox = createDialogueBox(mboxWidth, mboxHeight, 40.f, GameConstants::kScreenHeight - 180.f);
 
-	const float smcboxWidth = 450.f;
-	const float smcboxHeight = 150.f;
-	const Rectangle smallCenterbox = createDialogueBox(smcboxWidth, smcboxHeight, centerX - smcboxWidth / 2.f, centerY - smcboxHeight / 2.f);
-
-	const float cboxWidth = 450.f;
-	const float cboxHeight = 300.f;
-	const Rectangle nCenterbox = createDialogueBox(cboxWidth, cboxHeight, centerX - cboxWidth / 2.f, centerY - cboxHeight / 2.f);
-	
 	const float infoBoxWidth = GameConstants::kScreenWidth / 4;
 	const float infoBoxHeight = 120.f;
 	const Rectangle inventoryInfoBox = createDialogueBox(infoBoxWidth, infoBoxHeight, 20.f, GameConstants::kScreenHeight / 6);
-
 
 	const float diaryBoxWidth = GameConstants::kScreenWidth / 3.1;
 	const float diaryBoxHeight = GameConstants::kScreenHeight / 1.5f;
@@ -42,18 +33,32 @@ void DialogueManager::Init() {
 	const Color ink = { 40, 30, 60, 255 };
 	const Color paper = { 245, 241, 232, 255 };
 	const Color head = { 232, 225, 208, 255 };
-	
+
+	const float introW = 600.f;
+	const Rectangle introSmall = createDialogueBox(introW, 230.f, centerX - introW / 2.f, centerY - 115.f);
+	const Rectangle introBig = createDialogueBox(introW, 340.f, centerX - introW / 2.f, centerY - 170.f);
 	//--DIALOGOS--
 	//---Cargar todos los dialogos antes de usar---
 	//---Ejemplos---
 	DialogueManager::Instance()->LoadDialogue(FileName::TUTORIAL, mainbox, 14.f, BLUE, RED, BEIGE, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::LOREMIPSUM, smallCenterbox, 18.f, GREEN, RED, BLACK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::LOREMIPSUM, introSmall, 18.f, GREEN, RED, BLACK, mainFont);
 	DialogueManager::Instance()->LoadDialogue(FileName::TUTEJEMPLO, mainbox);
 
 	//---Los del juego---
-	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, nCenterbox, 14.f, WHITE, PURPLE, BLACK);
-	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_2, smallCenterbox, 14.f, WHITE, PURPLE, BLACK);
-	DialogueManager::Instance()->LoadDialogue(FileName::PLAZA, nCenterbox);
+
+	// --- Intro: estilo nocturno ---
+	const Color night = { 26,  21,  36, 255 };   // fondo
+	const Color nightHead = { 56,  38,  72, 255 };   // cabecera
+	const Color cream = { 236, 228, 210, 255 };   // texto y borde
+	const Color gold = { 232, 190,  96, 255 };   // titulo
+
+	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, introBig, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_1, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_3, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::PLAZA, introSmall);
 
 	//DIALOGOS
 	DialogueManager::Instance()->LoadDialogue(FileName::NPC_1, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont);
