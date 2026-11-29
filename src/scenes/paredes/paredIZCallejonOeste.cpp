@@ -18,7 +18,7 @@ void paredIZCallejonOeste::Init()
 	{
 		window = Create<Interactuable>();
 		window->SetTexture(assets->GetTexture(Textures::WINDOW));
-		window->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
+		window->FitInside(Rectangle{ 400, 100.0f, 500.0f, 350.0f });
 		window->AddHoverDialogue(FileName::VENTANA_3_1);
 	}
 

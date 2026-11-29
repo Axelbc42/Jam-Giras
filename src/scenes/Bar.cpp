@@ -66,7 +66,7 @@ void Bar::Init()
 	if (silueta == nullptr){
 		silueta = Create<Clickable>();
 		silueta->SetTexture(assets->GetTexture(Textures::MAX_SILUETA));
-		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
+		silueta->FitInside(Rectangle{ 0.0f, 200.0f, 600.0f, 500.0f });
 		silueta->AddClickDialogue(FileName::MAX_ESTRELLA_1);
 		silueta->AddCallback([]() {
 			DiaryManager::Instance()->SetActiveNode(ESPERPENTO, true);
