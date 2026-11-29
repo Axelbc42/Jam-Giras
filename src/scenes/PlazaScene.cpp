@@ -79,6 +79,7 @@ void PlazaScene::OnEnter()
 	}
 }
 
+
 void PlazaScene::Update(float dt)
 {
 	Scene::Update(dt);
@@ -87,7 +88,14 @@ void PlazaScene::Update(float dt)
 	{
 		pendingTutorial = false;
 		tutorialShown = true;
+		introRunning = true;
 		DialogueManager::Instance()->OpenText(FileName::DIALOGUE_BOX_1);
+	}
+
+	if (introRunning && !DialogueManager::Instance()->isActive())
+	{
+		introRunning = false;
+		SceneManager::Instance()->SetTutorialing(false);
 	}
 }
 
