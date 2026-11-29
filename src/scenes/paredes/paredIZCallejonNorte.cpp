@@ -18,7 +18,6 @@ void paredIZCallejonNorte::Init()
 	_pared = Create<GameObject>();
 	_pared->SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
 	_pared->SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
-	_pared->SetTint(DARKGRAY);
 
 	Key* k = dm->GetKey(0);
 	k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
@@ -59,6 +58,9 @@ void paredIZCallejonNorte::OnExit()
 void paredIZCallejonNorte::Draw()
 {
 	Scene::Draw();
+	if (!SceneManager::Instance()->onDayState()) {
+		DrawRectangle(0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight, { 0, 0, 0, 100 });
+	}
 }
 
 void paredIZCallejonNorte::Release()

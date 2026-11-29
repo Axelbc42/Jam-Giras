@@ -42,7 +42,6 @@ void paredDERCallejonNorte::Init()
 
 	_pared.SetTexture(assets->GetTexture(Textures::WALL));
 	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
-	_pared.SetTint(DARKGRAY);
 }
 
 void paredDERCallejonNorte::OnEnter()
@@ -62,12 +61,6 @@ void paredDERCallejonNorte::OnEnter()
 void paredDERCallejonNorte::Update(float dt)
 {
 	Scene::Update(dt);
-	if (SceneManager::Instance()->onDayState()) {
-		_pared.SetTint(WHITE);
-	}
-	else {
-		_pared.SetTint(DARKGRAY);
-	}
 }
 
 void paredDERCallejonNorte::OnExit()
@@ -92,6 +85,10 @@ void paredDERCallejonNorte::Draw()
 		_valleInclan.Draw();
 	}
 	Scene::Draw();
+
+	if (!SceneManager::Instance()->onDayState()) {
+		DrawRectangle(0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight, { 0, 0, 0, 100 });
+	}
 }
 
 void paredDERCallejonNorte::Release()
