@@ -146,6 +146,7 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_7, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 
 	DialogueManager::Instance()->LoadDialogue(FileName::MIRROR_DIALOGUE, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Espejo", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::MIRROR_LOCKED, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Espejo", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_1, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_2, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::RELOJ_1, FileName::RELOJ_2);

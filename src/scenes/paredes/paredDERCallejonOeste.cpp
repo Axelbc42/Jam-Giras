@@ -47,7 +47,7 @@ void paredDERCallejonOeste::OnEnter()
 		silueta->SetActive(true);
 	}
 	else {
-		silueta->SetActive(false);
+		silueta->SetActive(true);
 	}
 }
 

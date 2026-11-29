@@ -7,6 +7,7 @@
 #include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void HabitacionNoroeste::Init()
@@ -40,7 +41,14 @@ void HabitacionNoroeste::OnEnter()
 	else {
 		mirror->ResetCallbacks();
 		mirror->SetTexture(assets->GetTexture(Textures::BROKEN_MIRROR));
-		mirror->AddCallback([this]() {SceneManager::Instance()->ChangeScene("MirrorPuzzle"); });
+		mirror->AddCallback([this]() {
+			if (DiaryManager::Instance()->IsDiaryCompleted()) {
+				SceneManager::Instance()->ChangeScene("MirrorPuzzle");
+			}
+			else {
+				DialogueManager::Instance()->OpenText(FileName::MIRROR_LOCKED);
+			}
+			});
 	}
 }
 
