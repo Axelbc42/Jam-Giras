@@ -48,17 +48,34 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_2, smallCenterbox, 14.f, WHITE, PURPLE, BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::PLAZA, nCenterbox);
 
-	//Dialogos
+	//DIALOGOS
 	DialogueManager::Instance()->LoadDialogue(FileName::NPC_1, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont);
 
-	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_1, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
-	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_2, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
-	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_3, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
-	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_4, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
-
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_1, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_2, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_3, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_4, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_1, FileName::BUFON_2);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_2, FileName::BUFON_3);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_3, FileName::BUFON_4);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_3, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_4, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
+	DialogueManager::Instance()->SetNext(FileName::VALLE_1, FileName::VALLE_2);
+	DialogueManager::Instance()->SetNext(FileName::VALLE_2, FileName::VALLE_3);
+	DialogueManager::Instance()->SetNext(FileName::VALLE_3, FileName::VALLE_4);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::MAX_ESTRELLA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Max Estrella");
+	DialogueManager::Instance()->LoadDialogue(FileName::MAX_ESTRELLA_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Max Estrella");
+	DialogueManager::Instance()->LoadDialogue(FileName::MAX_ESTRELLA_3, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Max Estrella");
+	DialogueManager::Instance()->SetNext(FileName::MAX_ESTRELLA_1, FileName::MAX_ESTRELLA_2);
+	DialogueManager::Instance()->SetNext(FileName::MAX_ESTRELLA_2, FileName::MAX_ESTRELLA_3);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
+	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
+	DialogueManager::Instance()->SetNext(FileName::MANUEL_MURGUIA_1, FileName::MANUEL_MURGUIA_2);
 
 	//Pop-ups Inventario
 	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
@@ -112,7 +129,7 @@ DialogueManager* DialogueManager::Instance() {
 }
 
 void DialogueManager::LoadDialogue(const std::string fileName, Rectangle box, float fontSize,
-	Color textColor, Color headerColor, Color bodyColor, Font font, const std::string& title) {
+	Color textColor, Color headerColor, Color bodyColor, Font font, const std::string& title, Color titleColor) {
 	assert(AssetManager::Instance()); //tiene que existir antes, sino lo crea in situ?, no estoy seguro
 	if (_dialogues.count(fileName)) return; //Si ya existe nada
 
@@ -135,6 +152,7 @@ void DialogueManager::LoadDialogue(const std::string fileName, Rectangle box, fl
 	info._box = b;
 	info._fontSize = fontSize;
 	info._color = textColor;
+	info._titleColor = (titleColor.a != 0) ? titleColor : textColor;
 	info._font = font;
 
 	const float padding = 14.f; //horizontal y vertical
@@ -262,7 +280,7 @@ void DialogueManager::Draw() {
 	//-- Mostrar header
 	DrawRectangle(box.x, box.y, box.width, diagInf._viewport.y - box.y, diagInf._box._headerColor);
 	DrawTextEx(diagInf._font, diagInf._title.c_str(), Vector2(box.x + 10.f, box.y + 12.f), diagInf._fontSize,
-		diagInf._lineSpacing, diagInf._color);
+		diagInf._lineSpacing, diagInf._titleColor);
 
 	//-- Mostrar el texto en el vw
 	const float s = Game::Instance()->GetRenderScale();

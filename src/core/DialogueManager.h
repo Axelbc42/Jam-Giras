@@ -13,7 +13,7 @@ public:
 
 	//el tamaño del display lo decidimos aqui
 	void LoadDialogue(std::string fileName, Rectangle box, float fontSize = 12,
-		Color textColor = RED, Color headerColor = BEIGE, Color bodyColor = BLACK, Font = GetFontDefault(), const std::string& title = "");
+		Color textColor = RED, Color headerColor = BEIGE, Color bodyColor = BLACK, Font = GetFontDefault(), const std::string& title = "", Color titleColor = BLANK);
 	void OpenText(const std::string& fileName);
 	void SetNext(const std::string& from, const std::string& to);
 	bool isActive() const { return !_active.empty(); }
@@ -65,6 +65,7 @@ private:
 
 		Font _font = GetFontDefault();
 		Color _color = WHITE;
+		Color _titleColor = WHITE;
 	};
 
 	static constexpr float kTextOffsetY = 8.f;

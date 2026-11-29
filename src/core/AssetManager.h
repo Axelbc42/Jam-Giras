@@ -56,7 +56,7 @@ namespace FileName {
 	constexpr const char* TUTEJEMPLO = "Tutorial2.txt";
 	constexpr const char* LOREMIPSUM = "Lorem.txt";
 
-	//Ya para uso en el videojuego
+	//DIALOGOS
 	constexpr const char* DIALOGUE_BOX_1 = "Cuadros de Texto 1.txt";
 	constexpr const char* DIALOGUE_BOX_2 = "Cuadros de Texto 2.txt";
 	constexpr const char* PLAZA = "La Plaza.txt";
@@ -65,6 +65,18 @@ namespace FileName {
 	constexpr const char* BUFON_2 = "Dialogos/BUFON_2.txt";
 	constexpr const char* BUFON_3 = "Dialogos/BUFON_3.txt";
 	constexpr const char* BUFON_4 = "Dialogos/BUFON_4.txt";
+
+	constexpr const char* VALLE_1 = "Dialogos/VALLE_1.txt";
+	constexpr const char* VALLE_2 = "Dialogos/VALLE_2.txt";
+	constexpr const char* VALLE_3 = "Dialogos/VALLE_3.txt";
+	constexpr const char* VALLE_4 = "Dialogos/VALLE_4.txt";
+
+	constexpr const char* MAX_ESTRELLA_1 = "Dialogos/MAX_ESTRELLA_1.txt";
+	constexpr const char* MAX_ESTRELLA_2 = "Dialogos/MAX_ESTRELLA_2.txt";
+	constexpr const char* MAX_ESTRELLA_3 = "Dialogos/MAX_ESTRELLA_3.txt";
+
+	constexpr const char* MANUEL_MURGUIA_1 = "Dialogos/MANUEL_MURGUIA_1.txt";
+	constexpr const char* MANUEL_MURGUIA_2 = "Dialogos/MANUEL_MURGUIA_2.txt";
 
 	//Diálogos
 	constexpr const char* NPC_1 = "NPC_1.txt";
