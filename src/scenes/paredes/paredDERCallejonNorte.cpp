@@ -32,14 +32,15 @@ void paredDERCallejonNorte::OnEnter()
 {
 	AssetManager* assets = AssetManager::Instance();
 
-	//Esto ahora mismo esta al revés para que se viera. En realidad que este entero por el día y roto de noche
 	if (SceneManager::Instance()->onDayState()) {
-		mirror->SetTexture(assets->GetTexture(Textures::BROKEN_MIRROR));
-		mirror->AddCallback([this]() {SceneManager::Instance()->ChangeScene("MirrorPuzzle"); });
+		mirror->ResetCallbacks();
+		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
+		mirror->AddClickDialogue(FileName::MIRROR_DIALOGUE);
 	}
 	else {
-		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
 		mirror->ResetCallbacks();
+		mirror->SetTexture(assets->GetTexture(Textures::BROKEN_MIRROR));
+		mirror->AddCallback([this]() {SceneManager::Instance()->ChangeScene("MirrorPuzzle"); });
 	}
 }
 

@@ -100,6 +100,7 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_6, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_7, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 
+	DialogueManager::Instance()->LoadDialogue(FileName::MIRROR_DIALOGUE, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Espejo", BLACK);
 
 	//Pop-ups Inventario
 	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
