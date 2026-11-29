@@ -7,7 +7,7 @@ void PuertaBar::Init()
 	AssetManager* assets = AssetManager::Instance();
 
 	_puertaBar.SetTexture(AssetManager::Instance()->GetTexture(Textures::CLOSED_DOOR));
-	_puertaBar.SetRect(Rectangle{ 400.0f, 200.0f, 100.0f, 200.0f });
+	_puertaBar.SetRect(Rectangle{ 150.0f, 170.0f, 250.0f, 450.0f });
 	_puertaBar.AddCallback([this]() {
 		SceneManager::Instance()->ChangeScene("Bar");
 		});
