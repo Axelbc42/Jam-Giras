@@ -7,6 +7,29 @@
 
 DialogueManager* DialogueManager::_instance = nullptr;
 
+namespace {
+	void ReplaceAll(std::string& s, const std::string& from, const std::string& to)
+	{
+		size_t pos = 0;
+		while ((pos = s.find(from, pos)) != std::string::npos) {
+			s.replace(pos, from.size(), to);
+			pos += to.size();
+		}
+	}
+
+	// Cambia la puntuacion tipografica (UTF-8) por su equivalente ASCII
+	void NormalizeText(std::string& s)
+	{
+		ReplaceAll(s, "\xE2\x80\xA6", "...");   // …
+		ReplaceAll(s, "\xE2\x80\x93", "-");     // –
+		ReplaceAll(s, "\xE2\x80\x94", "-");     // —
+		ReplaceAll(s, "\xE2\x80\x98", "'");     // ‘
+		ReplaceAll(s, "\xE2\x80\x99", "'");     // ’
+		ReplaceAll(s, "\xE2\x80\x9C", "\"");    // “
+		ReplaceAll(s, "\xE2\x80\x9D", "\"");    // ”
+	}
+}
+
 void DialogueManager::Init() {
 	//Cargar TODO los necesarios
 	const float centerX = GameConstants::kScreenWidth / 2.f;
@@ -191,7 +214,8 @@ void DialogueManager::LoadDialogue(const std::string fileName, Rectangle box, fl
 	assert(AssetManager::Instance()); //tiene que existir antes, sino lo crea in situ?, no estoy seguro
 	if (_dialogues.count(fileName)) return; //Si ya existe nada
 
-	const std::string content = AssetManager::Instance()->GetText(fileName);
+	std::string content = AssetManager::Instance()->GetText(fileName); 
+	NormalizeText(content);
 	DialogueInfo info;
 	info._fileName = fileName;
 
