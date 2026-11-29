@@ -18,7 +18,7 @@ void paredIZCallejonEste::Init()
 	{
 		window = Create<Interactuable>();
 		window->SetTexture(assets->GetTexture(Textures::WINDOW));
-		window->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
+		window->FitInside(Rectangle{ 600, 100.0f, 500.0f, 350.0f });
 		window->AddHoverDialogue(FileName::VENTANA_1);
 	}
 
@@ -61,6 +61,12 @@ void paredIZCallejonEste::Draw()
 	_pared.Draw();
 	Scene::Draw();
 
+	if (SceneManager::Instance()->onDayState()) {
+
+	}
+	else {
+
+	}
 }
 
 void paredIZCallejonEste::Release()

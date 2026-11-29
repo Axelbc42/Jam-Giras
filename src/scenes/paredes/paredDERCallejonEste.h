@@ -18,7 +18,9 @@ public:
     void OnExit() override;
 
 private:
+    Clickable* silueta = nullptr;
     Interactuable* window = nullptr;
     Font m_font{};
     GameObject _pared;
+    GameObject _manuelMurguia;
 };
