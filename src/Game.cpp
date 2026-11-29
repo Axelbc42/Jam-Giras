@@ -174,7 +174,7 @@ void Game::initGame()
 
 	NavigationManager::Instance()->AddAdjacents("PuertaBar", { "", "Plaza", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Bar", { "", "Plaza", "", "" });
-	NavigationManager::Instance()->AddAdjacents("MirrorPuzzle", { "", "DERCallejonNorte", "", "" });
+	NavigationManager::Instance()->AddAdjacents("MirrorPuzzle", { "", "HabitacionNoroeste", "", "" });
 	NavigationManager::Instance()->AddAdjacents("PauseMenu", { "", "", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Diary", { "", "", "", "" });
 

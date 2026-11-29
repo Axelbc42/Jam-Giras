@@ -19,8 +19,6 @@ void PlazaScene::Init()
 		m_plaza = Create<GameObject>();
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA));
 		m_plaza->SetRect(Rectangle{ 400.0f, 200.0f, 500.0f, 350.0f });
-
-		
 	}
 
 	_diary = Create<Clickable>();
