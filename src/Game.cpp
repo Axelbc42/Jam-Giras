@@ -196,8 +196,10 @@ void Game::start()
 
 void Game::update(float dt)
 {
+#ifdef GAME_DEBUG
 	if (IsKeyPressed(KEY_F1))
 		m_debug = !m_debug;
+#endif
 	if (IsKeyPressed(KEY_F11) || (IsKeyDown(KEY_LEFT_ALT) && IsKeyPressed(KEY_ENTER)))
 		ToggleBorderlessWindowed();
 
