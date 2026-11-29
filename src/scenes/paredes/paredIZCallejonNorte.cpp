@@ -14,28 +14,27 @@ void paredIZCallejonNorte::Init()
 	AssetManager* assets = AssetManager::Instance();
 	DoorManager* dm = DoorManager::Instance();
 
-	if (valle == nullptr)
-	{
-		valle = Create<Clickable>();
-		valle->SetTexture(assets->GetTexture(Textures::VALLE));
-		valle->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
-		valle->AddClickDialogue(FileName::VALLE_1);
-	}
-
 	m_font = assets->GetFont(Fonts::MAIN);
-	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
-	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
-	_pared.SetTint(DARKGRAY);
+	_pared = Create<GameObject>();
+	_pared->SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
+	_pared->SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
+	_pared->SetTint(DARKGRAY);
+
+	Key* k = dm->GetKey(0);
+	k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
+	k->SetRect(Rectangle{ 100.0f, 550.0f, 80.0f, 80.0f });
+	k->AddCallback([k]() {
+		k->ResetCallbacks();
+		Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
+		});
+	Adopt(k);
 }
 
 void paredIZCallejonNorte::OnEnter()
 {
-
 	if (SceneManager::Instance()->onDayState()) {
-		valle->SetActive(false);
 	}
 	else {
-		valle->SetActive(true);
 	}
 }
 
@@ -58,9 +57,7 @@ void paredIZCallejonNorte::OnExit()
 
 void paredIZCallejonNorte::Draw()
 {
-	_pared.Draw();
 	Scene::Draw();
-
 }
 
 void paredIZCallejonNorte::Release()
@@ -72,11 +69,4 @@ void paredIZCallejonNorte::DrawDebugUI()
 {
 	ImGui::Separator();
 	ImGui::Text("Plaza");
-
-	Rectangle r = valle->GetRect();
-	ImGui::DragFloat("x", &r.x, 1.0f);
-	ImGui::DragFloat("y", &r.y, 1.0f);
-	ImGui::DragFloat("ancho", &r.width, 1.0f, 10.0f, 1280.0f);
-	ImGui::DragFloat("alto", &r.height, 1.0f, 10.0f, 720.0f);
-	valle->SetRect(r);
 }

@@ -4,6 +4,7 @@
 #include <functional>
 #include <imgui.h>
 #include "../core/AssetManager.h"
+#include "../core/AudioManager.h"
 #include <algorithm>
 
 using namespace std;
@@ -32,8 +33,12 @@ public:
 
 		_hover = !imguiCapturaRaton && CheckCollisionPointRec(mouse, m_rect); //colorea o no dependiendo
 
-		float targetScale = _hover ? 1.1f : 1.0f;
-		float speed = 12.0f;
+		if (_hover && !_wasHover)
+			AudioManager::Instance()->PlaySound(AssetManager::Instance()->GetSound(Sounds::HOVER));
+		_wasHover = _hover;
+
+		const float targetScale = _hover ? 1.1f : 1.0f;
+		const float speed = 12.0f;
 		_scale = _scale + std::clamp(speed * dt, 0.f, 1.0f) * (targetScale - _scale); //lerp normal
 
 		if (_hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -77,4 +82,5 @@ private:
 	Font _font{}; //Que se lo pase la escena
 	Color _hoverC{};
 	float _scale = 1.0f;
+	bool _wasHover = false;
 };

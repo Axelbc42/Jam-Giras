@@ -21,6 +21,7 @@ void MirrorPuzzle::Init()
 
     AssetManager* assets = AssetManager::Instance();
     selectedPieceHover = Create<GameObject>();
+
     for (int i = 0; i < N_PIECES; i++)
     {
         PiezaPuzle* p = Create<PiezaPuzle>(puzzlePos[i]);
@@ -152,14 +153,8 @@ void MirrorPuzzle::OnResolve()
     DoorManager* dm = DoorManager::Instance();
     AssetManager* assets = AssetManager::Instance();
 
-    Key* k2 = dm->GetKey(1);
-    k2->SetTexture(assets->GetTexture(Textures::ITEM_KEY_2));
-    k2->SetRect(Rectangle{ GameConstants::kScreenWidth/2, GameConstants::kScreenHeight / 2, 80.0f, 80.0f });
-    k2->AddCallback([k2]() {
-        k2->ResetCallbacks();
-        Inventory::Instance()->AddObject(k2, FileName::KEY_INFO);
-        });
-    Adopt(k2);
+    finish = true;
+    DialogueManager::Instance()->OpenText(FileName::FINAL_1);
 }
 
 
@@ -167,7 +162,15 @@ void MirrorPuzzle::Update(float dt)
 {
     Scene::Update(dt);
 
-    if (correct) return;
+    if (correct) {
+        if (finish && !DialogueManager::Instance()->isActive())
+        {
+            finish = false;
+            SceneManager::Instance()->ChangeScene("FinalScene");
+        }
+
+        return;
+    }
 
     if (IsKeyPressed(KEY_T))
         selectionMode = !selectionMode;
@@ -187,12 +190,10 @@ void MirrorPuzzle::Update(float dt)
     if (destino < 0)
         return;
 
-    if (selectionMode)
-    {
+    if (selectionMode){
         selectedSlot = destino;
     }
-    else
-    {
+    else {
         SwapSlots(selectedSlot, destino);
         selectedSlot = destino;
     }

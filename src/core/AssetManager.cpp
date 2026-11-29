@@ -86,17 +86,16 @@ Font AssetManager::GetFont(const std::string& name)
 	auto it = m_fonts.find(name);
 	if (it == m_fonts.end())
 	{
-		// Rango de glifos: ASCII (32-126) + Latin-1 Supplement (160-255) -> tildes, ñ, ¿, ¡
-		static int codepoints[95 + 96];
-		static bool init = false;
-		if (!init) {
-			int n = 0;
-			for (int c = 32; c <= 126; ++c)  codepoints[n++] = c;
-			for (int c = 160; c <= 255; ++c) codepoints[n++] = c;
-			init = true;
-		}
+		// Glifos que se cargan de la fuente. Todo lo que no esté aquí se dibuja como "?"
+		std::vector<int> codepoints;
+		for (int c = 32; c <= 126; ++c)     codepoints.push_back(c);   // ASCII
+		for (int c = 160; c <= 255; ++c)    codepoints.push_back(c);   // Latin-1: tildes, ñ, ¿, ¡
+		for (int c = 0x2010; c <= 0x2027; ++c) codepoints.push_back(c); // rayas, comillas curvas “ ” ‘ ’, •, …
+		codepoints.push_back(0x20AC);                                   // €
 
-		Font font = LoadFontEx((m_root + "fonts/" + name).c_str(), 64, codepoints, 95 + 96);
+		Font font = LoadFontEx((m_root + "fonts/" + name).c_str(), 64,
+			codepoints.data(), (int)codepoints.size());
+
 		if (font.texture.id == GetFontDefault().texture.id)
 			TraceLog(LOG_ERROR, "AssetManager: no se pudo cargar la fuente %s", name.c_str());
 		else {
@@ -126,6 +125,19 @@ std::string AssetManager::GetText(const std::string& name) //Solo abre el archiv
 	return it->second;
 }
 
+
+Shader AssetManager::GetShader(const std::string& name)
+{
+	auto it = m_shaders.find(name);
+	if (it == m_shaders.end())
+	{
+		Shader sh = LoadShader(nullptr, (m_root + "shaders/" + name).c_str()); // nullptr = vertex shader por defecto
+		it = m_shaders.insert({ name, sh }).first;
+	}
+	return it->second;
+}
+
+
 // ---------------------------------------------------------------
 // Descarga
 // ---------------------------------------------------------------
@@ -135,11 +147,12 @@ void AssetManager::UnloadAll()
 	for (auto& kv : m_sounds)   UnloadSound(kv.second);
 	for (auto& kv : m_musics)   UnloadMusicStream(kv.second);
 	for (auto& kv : m_fonts)    UnloadFont(kv.second);
-
+	for (auto& kv : m_shaders) UnloadShader(kv.second);
 
 	m_textures.clear();
 	m_sounds.clear();
 	m_musics.clear();
 	m_fonts.clear();
 	m_texts.clear();
+	m_shaders.clear();
 }

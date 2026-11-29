@@ -2,11 +2,11 @@
 #include "../../core/AssetManager.h"
 #include "../../utilities/GameConstants.h"
 #include "../../entities/items/door.h"
-#include "../../entities/items/key.h"
 #include "../../core/DoorManager.h"
 #include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void paredDERCallejonNorte::Init()
@@ -14,16 +14,33 @@ void paredDERCallejonNorte::Init()
 	AssetManager* assets = AssetManager::Instance();
 	DoorManager* dm = DoorManager::Instance();
 
-	if (mirror == nullptr)
-	{
-		mirror = Create<Clickable>();
-		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
-		mirror->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
+	if (silueta == nullptr) {
+		silueta = Create<Clickable>();
+		silueta->SetTexture(assets->GetTexture(Textures::VALLE_SILUETA));
+		silueta->FitInside(Rectangle{ 300.0f, 200.0f, 600.0f, 500.0f });
+		silueta->AddClickDialogue(FileName::VALLE_1);
+		silueta->AddCallback([this]() {
+			DiaryManager::Instance()->SetActiveNode(LUCES_DE_BOHEMIA, true);
+			k->ResetCallbacks();
+			Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
+		});
 	}
+
+	_valleInclan.SetTexture(assets->GetTexture(Textures::VALLE));
+	_valleInclan.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 
 	m_font = assets->GetFont(Fonts::MAIN);
 
-	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
+	k = dm->GetKey(1);
+	k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
+	k->SetRect(Rectangle{ 500.0f, 400.0f, 80.0f, 80.0f });
+	k->AddCallback([this]() {
+		k->ResetCallbacks();
+		Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
+	});
+	Adopt(k);
+
+	_pared.SetTexture(assets->GetTexture(Textures::WALL));
 	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
 	_pared.SetTint(DARKGRAY);
 }
@@ -33,14 +50,12 @@ void paredDERCallejonNorte::OnEnter()
 	AssetManager* assets = AssetManager::Instance();
 
 	if (SceneManager::Instance()->onDayState()) {
-		mirror->ResetCallbacks();
-		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
-		mirror->AddClickDialogue(FileName::MIRROR_DIALOGUE);
+		silueta->SetActive(false);
+		k->SetActive(false);
 	}
 	else {
-		mirror->ResetCallbacks();
-		mirror->SetTexture(assets->GetTexture(Textures::BROKEN_MIRROR));
-		mirror->AddCallback([this]() {SceneManager::Instance()->ChangeScene("MirrorPuzzle"); });
+		silueta->SetActive(true);
+		k->SetActive(true);
 	}
 }
 
@@ -64,6 +79,11 @@ void paredDERCallejonNorte::OnExit()
 void paredDERCallejonNorte::Draw()
 {
 	_pared.Draw();
+	const std::string& act = DialogueManager::Instance()->GetActive();
+	if (act == FileName::VALLE_1 || act == FileName::VALLE_2 ||
+		act == FileName::VALLE_3 || act == FileName::VALLE_4) {
+		_valleInclan.Draw();
+	}
 	Scene::Draw();
 }
 
@@ -76,11 +96,4 @@ void paredDERCallejonNorte::DrawDebugUI()
 {
 	ImGui::Separator();
 	ImGui::Text("Plaza");
-
-	Rectangle r = mirror->GetRect();
-	ImGui::DragFloat("x", &r.x, 1.0f);
-	ImGui::DragFloat("y", &r.y, 1.0f);
-	ImGui::DragFloat("ancho", &r.width, 1.0f, 10.0f, 1280.0f);
-	ImGui::DragFloat("alto", &r.height, 1.0f, 10.0f, 720.0f);
-	mirror->SetRect(r);
 }

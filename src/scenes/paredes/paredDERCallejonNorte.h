@@ -4,6 +4,7 @@
 #include "../Scene.h"
 #include "../../entities/Clickable.h"
 #include "../../entities/GameObject.h"
+#include "../../entities/items/key.h"
 
 class paredDERCallejonNorte : public Scene
 {
@@ -19,8 +20,9 @@ public:
     void OnExit() override; 
 
 private:
-    Clickable* mirror = nullptr;
     Font m_font{};
-
+    Clickable* silueta = nullptr;
+    GameObject _valleInclan;
     GameObject _pared;
+    Key* k;
 };

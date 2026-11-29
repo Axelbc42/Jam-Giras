@@ -15,18 +15,12 @@ public:
 	void OnExit() override;
 
 private:
-	GameObject* _clock;
+	Clickable* _clock;
 	GameObject* _bigHand;
 	GameObject* _smallHand;
 	Sound _handsTickSFX{};
+
+	Clickable* silueta = nullptr;
+	GameObject _estrella;
+
 };
-
-
-//struct Sprite {
-//	Texture2D _tex{};
-//	Rectangle _sourceRec{};
-//	Rectangle _destRec{};
-//	Vector2 _pivote{};
-//	float _rotacion = 0.f;
-
-//};

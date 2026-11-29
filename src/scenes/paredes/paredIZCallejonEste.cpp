@@ -7,6 +7,7 @@
 #include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void paredIZCallejonEste::Init()
@@ -18,9 +19,16 @@ void paredIZCallejonEste::Init()
 	{
 		window = Create<Interactuable>();
 		window->SetTexture(assets->GetTexture(Textures::WINDOW));
-		window->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
+		window->FitInside(Rectangle{ 600, 100.0f, 500.0f, 350.0f });
 		window->AddHoverDialogue(FileName::VENTANA_1);
 	}
+
+	Door* d = dm->GetDoor(0);
+	d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));
+	d->SetOpenTex(assets->GetTexture(Textures::OPENED_DOOR));
+	d->SetScene("HabitacionNoreste");
+	d->SetRect(Rectangle{ 200.0f, 170.0f, 250.0f, 450.0f });
+	Adopt(d);
 
 	m_font = assets->GetFont(Fonts::MAIN);
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
@@ -42,6 +50,9 @@ void paredIZCallejonEste::OnEnter()
 void paredIZCallejonEste::Update(float dt)
 {
 	Scene::Update(dt);
+	if (window->IsHovered()) {
+		DiaryManager::Instance()->SetActiveNode(CONTEXTO, true);
+	}
 }
 
 void paredIZCallejonEste::OnExit()
@@ -61,6 +72,12 @@ void paredIZCallejonEste::Draw()
 	_pared.Draw();
 	Scene::Draw();
 
+	if (SceneManager::Instance()->onDayState()) {
+
+	}
+	else {
+
+	}
 }
 
 void paredIZCallejonEste::Release()

@@ -22,6 +22,7 @@
 #include "scenes/PauseMenu.h"
 #include "scenes/Diary.h"
 #include "scenes/Creditos.h"
+#include "scenes/FinalScene.h"
 #include "scenes/puzzles/MirrorPuzzle.h"
 
 #include "scenes/paredes/paredDERCallejonNorte.h"
@@ -30,6 +31,9 @@
 #include "scenes/paredes/paredIZCallejonOeste.h"
 #include "scenes/paredes/paredDERCallejonEste.h"
 #include "scenes/paredes/paredIZCallejonEste.h"
+
+#include "scenes/paredes/HabitacionNoroeste.h"
+
 
 
 #include "utilities/CursorState.h"
@@ -117,11 +121,20 @@ bool Game::initWindow()
 
 void Game::initGame()
 {
+	m_grain = AssetManager::Instance()->GetShader("Grain.fs");
+	m_locTime = GetShaderLocation(m_grain, "time");
+	int locIntensity = GetShaderLocation(m_grain, "intensity");
+	float intensity = 0.07f;
+	SetShaderValue(m_grain, locIntensity, &intensity, SHADER_UNIFORM_FLOAT);
+
 	SceneManager::Instance();
 	NavigationManager::Instance()->Init();
-	DialogueManager::Instance()->Init(); //Cargan los textos etc
+	DialogueManager::Instance()->Init();
 	DoorManager::Instance()->Init();
 	Inventory::Instance()->Init();
+
+	SceneManager::Instance()->AddScene(new Diary("Diary"));
+	DiaryManager::Instance()->Init();
 
 	SceneManager::Instance()->AddScene(new MainMenu("Menu"));
 	SceneManager::Instance()->AddScene(new PlazaScene("Plaza"));
@@ -137,15 +150,14 @@ void Game::initGame()
 	SceneManager::Instance()->AddScene(new CallejonNorte("CallejonNorte"));
 	SceneManager::Instance()->AddScene(new paredDERCallejonNorte("DERCallejonNorte"));
 	SceneManager::Instance()->AddScene(new paredIZCallejonNorte("IZCallejonNorte"));
+	SceneManager::Instance()->AddScene(new HabitacionNoroeste("HabitacionNoroeste"));
 
 	SceneManager::Instance()->AddScene(new PuertaBar("PuertaBar"));
 	SceneManager::Instance()->AddScene(new Bar("Bar"));
 	SceneManager::Instance()->AddScene(new PauseMenu("PauseMenu"));
-	SceneManager::Instance()->AddScene(new Diary("Diary"));
 	SceneManager::Instance()->AddScene(new MirrorPuzzle("MirrorPuzzle"));
 	SceneManager::Instance()->AddScene(new Creditos("Creditos"));
-
-	DiaryManager::Instance()->Init();
+	SceneManager::Instance()->AddScene(new FinalScene("FinalScene"));
 
 	NavigationManager::Instance()->AddAdjacents("Menu", { "", "", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Plaza", { "CallejonNorte", "PuertaBar", "CallejonOeste", "CallejonEste" });
@@ -156,14 +168,15 @@ void Game::initGame()
 
 	NavigationManager::Instance()->AddAdjacents("IZCallejonOeste", { "", "", "", "CallejonOeste" });
 	NavigationManager::Instance()->AddAdjacents("DERCallejonOeste", { "", "", "CallejonOeste", "" });
+	NavigationManager::Instance()->AddAdjacents("HabitacionNoroeste", { "", "DERCallejonOeste", "", "" });
 	NavigationManager::Instance()->AddAdjacents("DERCallejonEste", { "", "", "CallejonEste", "" });
 	NavigationManager::Instance()->AddAdjacents("IZCallejonEste", { "", "", "", "CallejonEste" });
 	NavigationManager::Instance()->AddAdjacents("IZCallejonNorte", { "", "", "", "CallejonNorte" });
 	NavigationManager::Instance()->AddAdjacents("DERCallejonNorte", { "", "", "CallejonNorte", "" });
 
 	NavigationManager::Instance()->AddAdjacents("PuertaBar", { "", "Plaza", "", "" });
-	NavigationManager::Instance()->AddAdjacents("Bar", { "", "Plaza", "MirrorPuzzle", "" });
-	NavigationManager::Instance()->AddAdjacents("MirrorPuzzle", { "", "DERCallejonNorte", "", "" });
+	NavigationManager::Instance()->AddAdjacents("Bar", { "", "Plaza", "", "" });
+	NavigationManager::Instance()->AddAdjacents("MirrorPuzzle", { "", "HabitacionNoroeste", "", "" });
 	NavigationManager::Instance()->AddAdjacents("PauseMenu", { "", "", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Diary", { "", "", "", "" });
 
@@ -193,6 +206,8 @@ void Game::update(float dt)
 	CursorState::BeginFrame();
 	DialogueManager::Instance()->Update(dt);
 	SceneManager::Instance()->Update(dt);
+	AudioManager::Instance()->Update(dt);
+
 	if (!SceneManager::Instance()->IsFading()) {
 		NavigationManager::Instance()->Update(dt);
 		Inventory::Instance()->Update(dt);
@@ -218,7 +233,7 @@ void Game::draw() //Imp mantener este orden
 	BeginMode2D(Camera2D{ { 0, 0 },{ 0, 0 }, 0.f, m_renderScale });
 
 	SceneManager::Instance()->Draw();
-	if (!SceneManager::Instance()->IsFading()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
 		NavigationManager::Instance()->Draw();
 	}
 	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" &&
@@ -230,11 +245,17 @@ void Game::draw() //Imp mantener este orden
 	EndMode2D();
 	EndTextureMode();
 
+	float t = (float)GetTime();
+	SetShaderValue(m_grain, m_locTime, &t, SHADER_UNIFORM_FLOAT);
+	BeginShaderMode(m_grain);
+
 	// La textura, escalada a la ventana
 	DrawTexturePro(m_target.texture,
 		{ 0, 0, (float)m_target.texture.width, -(float)m_target.texture.height },
 		{ m_offX, m_offY, GameConstants::kScreenWidth * m_scale, GameConstants::kScreenHeight * m_scale },
 		{ 0, 0 }, 0.f, WHITE);
+
+	EndShaderMode();
 
 #ifdef GAME_DEBUG
 	if (m_debug) drawDebugUI();

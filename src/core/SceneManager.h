@@ -26,9 +26,12 @@ public:
 
 	void ChangeUIActive() { UIActive = !UIActive; }
 	bool IsFading() const { return fading; }
+	bool IsTutorialing() const { return tutorial; }
+	void SetTutorialing(bool t) { tutorial = t; }
 	std::string GetCurrenSceneName();
 	std::string GetLastSceneName();
 
+	void ChangeDay(ScheduleState state) { _scheduleState = state; }
 	void StartScene(const std::string& name); //Para no agregar logica extra sobre el fader y el caso del menu etc
 
 	bool onDayState()const { return _scheduleState == ScheduleState::DAY; }
@@ -52,6 +55,7 @@ private:
 
 	bool UIActive = false;
 
+	bool tutorial = true;
 	bool fading = false;
 	float timer = 0.f;
 	const float FADING_TIME = 1.5f;

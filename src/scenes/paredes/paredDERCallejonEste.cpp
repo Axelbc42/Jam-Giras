@@ -7,6 +7,7 @@
 #include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void paredDERCallejonEste::Init()
@@ -14,13 +15,25 @@ void paredDERCallejonEste::Init()
 	AssetManager* assets = AssetManager::Instance();
 	DoorManager* dm = DoorManager::Instance();
 
-	if (window == nullptr)
-	{
+	if (window == nullptr) {
 		window = Create<Interactuable>();
 		window->SetTexture(assets->GetTexture(Textures::WINDOW));
-		window->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
+		window->FitInside(Rectangle{ 100, 100.0f, 500.0f, 350.0f });
 		window->AddHoverDialogue(FileName::VENTANA_2_1);
 	}
+
+	if (silueta == nullptr) {
+		silueta = Create<Clickable>();
+		silueta->SetTexture(assets->GetTexture(Textures::MIRGUIA_SILUETA));
+		silueta->FitInside(Rectangle{ 500.0f, 200.0f, 600.0f, 500.0f });
+		silueta->AddClickDialogue(FileName::MANUEL_MURGUIA_1);
+		silueta->AddCallback([]() {
+			DiaryManager::Instance()->SetActiveNode(CANOURO, true);
+		});
+	}
+
+	_manuelMurguia.SetTexture(assets->GetTexture(Textures::MURGUIA));
+	_manuelMurguia.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 
 	m_font = assets->GetFont(Fonts::MAIN);
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
@@ -30,7 +43,6 @@ void paredDERCallejonEste::Init()
 
 void paredDERCallejonEste::OnEnter()
 {
-
 	if (SceneManager::Instance()->onDayState()) {
 		window->SetActive(true);
 	}
@@ -42,6 +54,10 @@ void paredDERCallejonEste::OnEnter()
 void paredDERCallejonEste::Update(float dt)
 {
 	Scene::Update(dt);
+	if (window->IsHovered()) {
+		DiaryManager::Instance()->SetActiveNode(CONTEXTO, true);
+	}
+	
 }
 
 void paredDERCallejonEste::OnExit()
@@ -61,6 +77,10 @@ void paredDERCallejonEste::Draw()
 	_pared.Draw();
 	Scene::Draw();
 
+	const std::string& act = DialogueManager::Instance()->GetActive();
+	if (act == FileName::MANUEL_MURGUIA_1 || act == FileName::MANUEL_MURGUIA_2) {
+		_manuelMurguia.Draw();
+	}
 }
 
 void paredDERCallejonEste::Release()

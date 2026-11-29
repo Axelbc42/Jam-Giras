@@ -64,9 +64,11 @@ void Diary::Update(float dt)
     {
         bool overNode = false;
         for (Node& n : nodes) {
-            n.button.Update(dt);
-            if (n.active && n.button.IsHovered())
-                overNode = true;
+            if (n.active) {
+                n.button.Update(dt);
+                if (n.button.IsHovered())
+                    overNode = true;
+            }
         }
 
         for (const Edge& e : edges) {

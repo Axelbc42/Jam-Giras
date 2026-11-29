@@ -17,7 +17,13 @@ namespace Textures {
 	constexpr const char* HAND = "objects/hand.png";
 
 	constexpr const char* VALLE = "sprites/Valle_Dialogo.png";
+	constexpr const char* VALLE_SILUETA = "sprites/Valle_Silueta.png";
 	constexpr const char* BUFON = "sprites/Bufon_Dialogo.png";
+	constexpr const char* BUFON_SILUETA = "sprites/Bufon_Silueta.png";
+	constexpr const char* MAX = "sprites/Max_Dialogo.png";
+	constexpr const char* MAX_SILUETA = "sprites/Max_Silueta.png";
+	constexpr const char* MURGUIA = "sprites/Murguia_Dialogo.png";
+	constexpr const char* MIRGUIA_SILUETA = "sprites/Murguia_Silueta.png";
 
 	constexpr const char* WINDOW = "sprites/window.png";
 
@@ -44,22 +50,28 @@ namespace Textures {
 namespace Sounds {
 	constexpr const char* CLICK = "click1.ogg";
 	constexpr const char* OPEN_DOOR = "openDoor.wav";
+	constexpr const char* CLOCK_BELL = "Clock_Bell.wav";
+	constexpr const char* HOVER = "hover.wav";
 }
 
 namespace Musics {
-	constexpr const char* MENU = "placeholder.mp3";
+	constexpr const char* MENU = "Menu-Leyenda.ogg";
+	constexpr const char* BAR = "Bar-GranVals.ogg";
+	constexpr const char* PLAZA_Y_CALLEJONES = "Plaza-Romanza.ogg";
+
 }
 
 namespace Fonts {
-	//constexpr const char* MAIN = "MatchaStyle.ttf";
-	//constexpr const char* MAIN = "Handwriting-Regular.otf";
-	constexpr const char* MAIN = "Abbasy Calligraphy Typeface.ttf"; //Este de momento el mejor
+	constexpr const char* MAIN = "Abbasy Calligraphy Typeface.ttf";
 }
 
 namespace FileName {
 	constexpr const char* TUTORIAL = "Tutoriales/Tutorial.txt";
 	constexpr const char* TUTEJEMPLO = "Tutoriales/Tutorial2.txt";
 	constexpr const char* LOREMIPSUM = "Tutoriales/Lorem.txt";
+	constexpr const char* INTRO_1 = "Tutoriales/INTRO_1.txt";
+	constexpr const char* INTRO_2 = "Tutoriales/INTRO_2.txt";
+	constexpr const char* INTRO_3 = "Tutoriales/INTRO_3.txt";
 
 	//DIALOGOS
 	constexpr const char* DIALOGUE_BOX_1 = "Tutoriales/Cuadros de Texto 1.txt";
@@ -70,6 +82,7 @@ namespace FileName {
 	constexpr const char* BUFON_2 = "Dialogos/BUFON_2.txt";
 	constexpr const char* BUFON_3 = "Dialogos/BUFON_3.txt";
 	constexpr const char* BUFON_4 = "Dialogos/BUFON_4.txt";
+	constexpr const char* BUFON_5 = "Dialogos/BUFON_5.txt";
 
 	constexpr const char* VALLE_1 = "Dialogos/VALLE_1.txt";
 	constexpr const char* VALLE_2 = "Dialogos/VALLE_2.txt";
@@ -83,6 +96,13 @@ namespace FileName {
 	constexpr const char* MANUEL_MURGUIA_1 = "Dialogos/MANUEL_MURGUIA_1.txt";
 	constexpr const char* MANUEL_MURGUIA_2 = "Dialogos/MANUEL_MURGUIA_2.txt";
 
+	constexpr const char* FINAL_1 = "Final/FINAL_1.txt";
+	constexpr const char* FINAL_2 = "Final/FINAL_2.txt";
+	constexpr const char* BUFON_FINAL_1 = "Final/BUFON_FINAL_1.txt";
+	constexpr const char* BUFON_FINAL_2 = "Final/BUFON_FINAL_2.txt";
+	constexpr const char* BUFON_FINAL_3 = "Final/BUFON_FINAL_3.txt";
+	constexpr const char* BUFON_FINAL_4 = "Final/BUFON_FINAL_4.txt";
+
 	//VENTANAS
 	constexpr const char* VENTANA_1 = "Ventanas/VENTANA_1.txt";
 	constexpr const char* VENTANA_2_1 = "Ventanas/VENTANA_2_1.txt";
@@ -95,6 +115,10 @@ namespace FileName {
 	constexpr const char* VENTANA_7 = "Ventanas/VENTANA_7.txt";
 
 	constexpr const char* MIRROR_DIALOGUE = "Dialogos/MIRROR_DIALOGUE.txt";
+	constexpr const char* MIRROR_LOCKED = "Dialogos/MIRROR_LOCKED.txt";
+	constexpr const char* RELOJ_1 = "Dialogos/RELOJ_1.txt";
+	constexpr const char* RELOJ_2 = "Dialogos/RELOJ_2.txt";
+	constexpr const char* LOCKED_DOOR = "Dialogos/LOCKED_DOOR.txt";
 
 	//Diálogos
 	constexpr const char* NPC_1 = "NPC_1.txt";
@@ -121,11 +145,15 @@ namespace FileName {
 	//Creditos
 	constexpr const char* CRED_ARTE = "Creditos/Arte y narrativa.txt";
 	constexpr const char* CRED_PROG = "Creditos/Programadores.txt";
-	constexpr const char* CRED_DOMINIO = "Creditos/Dominio público.txt";
+	constexpr const char* CRED_DOMINIO = "Creditos/Dominio publico.txt";
 	constexpr const char* CRED_ASSETS = "Creditos/Assets de terceros.txt";
 
 	//Replicar lo de arriba aqui (para debug)
 	const std::string COLECCION_FILES[] = { TUTORIAL ,TUTEJEMPLO ,LOREMIPSUM,DIALOGUE_BOX_1,DIALOGUE_BOX_2,PLAZA };
+}
+
+namespace Shaders {
+	constexpr const char* BUFON_1 = "Shaders/Granular.glsl";
 }
 
 
@@ -139,9 +167,8 @@ public:
 	Sound   GetSound(const std::string& name);
 	Music   GetMusic(const std::string& name);
 	Font    GetFont(const std::string& name);
+	Shader GetShader(const std::string& name);
 	std::string   GetText(const std::string& name); //todo el contenido
-
-	//GetModel() y GetShader() también se pueden implementar si los necesitamos para modelos 3D y shaders
 
 	void UnloadAll();
 
@@ -160,5 +187,6 @@ private:
 	std::unordered_map<std::string, Sound>   m_sounds;
 	std::unordered_map<std::string, Music>   m_musics;
 	std::unordered_map<std::string, Font>    m_fonts;
+	std::unordered_map<std::string, Shader>   m_shaders;
 	std::unordered_map<std::string, std::string>   m_texts;
 };

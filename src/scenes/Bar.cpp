@@ -2,6 +2,7 @@
 #include "../core/AssetManager.h"
 #include "../core/AudioManager.h"
 #include "../core/SceneManager.h"
+#include "../core/DiaryManager.h"
 #include "../entities/Button.h"
 
 void Bar::Init()
@@ -13,7 +14,7 @@ void Bar::Init()
 	//---Fuentes
 	Font font = AssetManager::Instance()->GetFont(Fonts::MAIN); //Simplemente para poder definir los hovers en las constructoras de los botones
 
-	_clock = Create<GameObject>();
+	_clock = Create<Clickable>();
 	_bigHand = Create<GameObject>();
 	_smallHand = Create<GameObject>();
 
@@ -30,6 +31,7 @@ void Bar::Init()
 	const float hSMHand = 20.f;
 
 	_clock->Configure(asset->GetTexture(Textures::CLOCK), centerX - (wClock / 2.f), centerY - (hClock / 2.f), wClock, hClock);
+	_clock->AddClickDialogue(FileName::RELOJ_1);
 	_bigHand->Configure(asset->GetTexture(Textures::HAND), centerX - (wBigHand / 2.f), centerY - (hBigHand / 2.f), wBigHand, hBigHand, wBigHand / 2.f, hBigHand); //tiene rotacion
 	_smallHand->Configure(asset->GetTexture(Textures::HAND), centerX - (wSMHand / 2.f), centerY - (hSMHand / 2.f), wSMHand, hSMHand, wSMHand / 2.f, hSMHand);
 	//Botones por arriba
@@ -59,18 +61,34 @@ void Bar::Init()
 		_smallHand->SetRotationOverload(30.f);
 		}, btnTex, BLACK, font, DARKGRAY);
 
+	AssetManager* assets = AssetManager::Instance();
 
+	if (silueta == nullptr){
+		silueta = Create<Clickable>();
+		silueta->SetTexture(assets->GetTexture(Textures::MAX_SILUETA));
+		silueta->FitInside(Rectangle{ 0.0f, 200.0f, 600.0f, 500.0f });
+		silueta->AddClickDialogue(FileName::MAX_ESTRELLA_1);
+		silueta->AddCallback([]() {
+			DiaryManager::Instance()->SetActiveNode(ESPERPENTO, true);
+		});
+	}
+
+	_estrella.SetTexture(assets->GetTexture(Textures::MAX));
+	_estrella.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 }
 
 void Bar::OnEnter() {
 
+	AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::BAR), 3.f);
+
 	auto* s = SceneManager::Instance();
 	//---*Ejemplo de lo que podemos hacer con items o pjs respecto al reloj*---
 	if (s->onDayState()) {
-		_smallHand->SetActive(false);
+		silueta->SetActive(true);
 	}
-	else {}
-	//------
+	else {
+		silueta->SetActive(false);
+	}
 }
 
 void Bar::Update(float dt)
@@ -79,9 +97,12 @@ void Bar::Update(float dt)
 
 	//---*Ejemplo de lo que podemos hacer con items o pjs respecto al reloj*---
 	const float r = _bigHand->getRotation();
-	if (r == 90.f) { //3 de la tarde;
-		if (!_smallHand->IsActive())
-			_smallHand->SetActive(true);
+	const float r2 = _smallHand->getRotation();
+	if (r == 270.f && r2 == 180.f) { //6 y 45;
+		if (SceneManager::Instance()->onDayState()) {
+			AudioManager::Instance()->PlaySound(AssetManager::Instance()->GetSound(Sounds::CLOCK_BELL));
+			SceneManager::Instance()->ChangeDay(SceneManager::ScheduleState::NIGHT);
+		}
 	}
 	//------
 }
@@ -94,6 +115,11 @@ void Bar::Draw()
 {
 	Scene::Draw();
 
+	const std::string& act = DialogueManager::Instance()->GetActive();
+	if (act == FileName::MAX_ESTRELLA_1 || act == FileName::MAX_ESTRELLA_2 ||
+		act == FileName::MAX_ESTRELLA_3) {
+		_estrella.Draw();
+	}
 }
 
 void Bar::Release()

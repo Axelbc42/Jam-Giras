@@ -34,7 +34,6 @@ public:
 			});
 	}
 
-
 	virtual void OnClick(){
 		if (!m_active)
 			return;
