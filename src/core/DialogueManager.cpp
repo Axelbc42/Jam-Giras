@@ -17,7 +17,7 @@ void DialogueManager::Init() {
 
 	//--CAJAS-- h,w,x,y
 	const float mboxWidth = GameConstants::kScreenWidth - 80.f;
-	const float mboxHeight = 140.f;
+	const float mboxHeight = 160.f;
 	const Rectangle mainbox = createDialogueBox(mboxWidth, mboxHeight, 40.f, GameConstants::kScreenHeight - 180.f);
 
 	const float smcboxWidth = 450.f;

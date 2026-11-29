@@ -40,7 +40,7 @@ void PlazaScene::Init()
 		Inventory::Instance()->AddObject(_diary, FileName::DIARY_INFO);
 		_diary->ResetCallbacks();
 		_diary->AddCallback(abrirDiario);
-		});
+	});
 
 	Adopt(_diary);
 

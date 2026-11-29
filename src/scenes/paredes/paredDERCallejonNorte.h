@@ -4,6 +4,7 @@
 #include "../Scene.h"
 #include "../../entities/Clickable.h"
 #include "../../entities/GameObject.h"
+#include "../../entities/items/key.h"
 
 class paredDERCallejonNorte : public Scene
 {
@@ -23,4 +24,5 @@ private:
     Clickable* silueta = nullptr;
     GameObject _valleInclan;
     GameObject _pared;
+    Key* k;
 };
