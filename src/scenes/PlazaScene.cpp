@@ -67,14 +67,16 @@ void PlazaScene::OnEnter()
 	//Si ya se cogio previamente y es de noche sigue estando en el inventario, se puede mejorar la logica..
 	if (SceneManager::Instance()->onDayState()) {
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_DIA));
-		if (Inventory::Instance()->isItemAtInventory(_diary)) return;
+		if (Inventory::Instance()->isItemAtInventory(_diary)) 
+			return;
 
 		_diary->SetActive(true);
 	}
 	else {
-
-		if (Inventory::Instance()->isItemAtInventory(_diary)) return;
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_NOCHE));
+		if (Inventory::Instance()->isItemAtInventory(_diary))
+			return;
+
 		_diary->SetActive(false);
 	}
 }

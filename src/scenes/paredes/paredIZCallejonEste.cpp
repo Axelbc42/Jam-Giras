@@ -54,6 +54,13 @@ void paredIZCallejonEste::Update(float dt)
 	if (window->IsHovered()) {
 		DiaryManager::Instance()->SetActiveNode(CONTEXTO, true);
 	}
+
+	if (SceneManager::Instance()->onDayState()) {
+		_pared.SetTint(WHITE);
+	}
+	else {
+		_pared.SetTint(DARKGRAY);
+	}
 }
 
 void paredIZCallejonEste::OnExit()

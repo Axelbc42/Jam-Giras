@@ -36,15 +36,15 @@ void CallejonEste::OnEnter()
 	AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::PLAZA_Y_CALLEJONES), 3.f);
 
 	if (SceneManager::Instance()->onDayState()) {
-		m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_DIA));
+		m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_LEFT_DIA));
 	}
 	else {
-
-		m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_NOCHE));
+		m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_LEFT_NOCHE));
 	}
 }
 void CallejonEste::Draw()
 {
+	Scene::Draw();
 }
 
 void CallejonEste::Release()

@@ -55,6 +55,12 @@ void paredDERCallejonOeste::OnEnter()
 void paredDERCallejonOeste::Update(float dt)
 {
 	Scene::Update(dt);
+	if (SceneManager::Instance()->onDayState()) {
+		_pared.SetTint(WHITE);
+	}
+	else {
+		_pared.SetTint(DARKGRAY);
+	}
 }
 
 void paredDERCallejonOeste::OnExit()
