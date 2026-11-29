@@ -76,7 +76,7 @@ void DialogueManager::Init() {
 	const Color cream = { 236, 228, 210, 255 };   // texto y borde
 	const Color gold = { 232, 190,  96, 255 };   // titulo
 
-	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, introBig, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_1, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
