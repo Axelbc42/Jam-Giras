@@ -18,7 +18,7 @@ void paredDERCallejonOeste::Init()
 	{
 		silueta = Create<Clickable>();
 		silueta->SetTexture(assets->GetTexture(Textures::BUFON_SILUETA));
-		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
+		silueta->FitInside(Rectangle{ 500.0f, 200.0f, 600.0f, 500.0f });
 		silueta->AddClickDialogue(FileName::BUFON_1);
 		silueta->AddCallback([]() {
 			DiaryManager::Instance()->SetActiveNode(ESPERPENTO, true);
@@ -28,7 +28,7 @@ void paredDERCallejonOeste::Init()
 		d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));
 		d->SetOpenTex(assets->GetTexture(Textures::OPENED_DOOR));
 		d->SetScene("HabitacionNoroeste");
-		d->SetRect(Rectangle{ 200.0f, 270.0f, 120.0f, 180.0f });
+		d->SetRect(Rectangle{ 200.0f, 170.0f, 250.0f, 450.0f });
 		Adopt(d);
 	}
 
@@ -75,7 +75,8 @@ void paredDERCallejonOeste::Draw()
 
 	const std::string& act = DialogueManager::Instance()->GetActive();
 	if (act == FileName::BUFON_1 || act == FileName::BUFON_2 ||
-		act == FileName::BUFON_3 || act == FileName::BUFON_4) {
+		act == FileName::BUFON_3 || act == FileName::BUFON_4 ||
+		act == FileName::BUFON_5 ) {
 		_bufon.Draw();
 	}
 
