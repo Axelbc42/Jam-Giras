@@ -143,8 +143,7 @@ namespace FileName {
 	constexpr const char* ARISTA_2_3 = "Diario/ARISTA_ESPERPENTO_&_ESPEJOS.txt";
 
 	//Creditos
-	constexpr const char* CRED_ARTE = "Creditos/Arte y narrativa.txt";
-	constexpr const char* CRED_PROG = "Creditos/Programadores.txt";
+	constexpr const char* CRED_EQUIPO = "Creditos/Equipo.txt";
 	constexpr const char* CRED_DOMINIO = "Creditos/Dominio publico.txt";
 	constexpr const char* CRED_ASSETS = "Creditos/Assets de terceros.txt";
 

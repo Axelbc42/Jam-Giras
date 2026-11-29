@@ -170,8 +170,7 @@ void DialogueManager::Init() {
 
 
 	//Creditos
-	DialogueManager::Instance()->LoadDialogue(FileName::CRED_ARTE, creditsBox, 22.f, ink, head, paper, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::CRED_PROG, creditsBox, 22.f, ink, head, paper, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::CRED_EQUIPO, creditsBox, 22.f, ink, head, paper, mainFont);
 	DialogueManager::Instance()->LoadDialogue(FileName::CRED_DOMINIO, creditsBox, 22.f, ink, head, paper, mainFont);
 	DialogueManager::Instance()->LoadDialogue(FileName::CRED_ASSETS, creditsBox, 22.f, ink, head, paper, mainFont);
 
@@ -382,7 +381,7 @@ void DialogueManager::Draw() {
 	// Fondo de la scrollbar
 	DrawRectangleRec({ diagInf._scrollBar.x, diagInf._viewport.y, 4.f, diagInf._viewport.height }, DARKGRAY);
 	// Indicador
-	DrawRectangleRec(diagInf._scrollBar, { 245, 241, 232, 255 }); //COLOR DE LA BARRA TIPO PAPEL (ANTES ERA UN VERDE FEO)
+	DrawRectangleRec(diagInf._scrollBar, { 235, 231, 222, 255 }); //COLOR DE LA BARRA TIPO PAPEL (ANTES ERA UN VERDE FEO)
 }
 
 void DialogueManager::OpenText(const std::string& assetName) {
