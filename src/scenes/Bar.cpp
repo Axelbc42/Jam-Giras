@@ -104,6 +104,7 @@ void Bar::Update(float dt)
 		if (SceneManager::Instance()->onDayState()) {
 			AudioManager::Instance()->PlaySound(AssetManager::Instance()->GetSound(Sounds::CLOCK_BELL));
 			SceneManager::Instance()->ChangeDay(SceneManager::ScheduleState::NIGHT);
+			DialogueManager::Instance()->OpenText(FileName::RELOJ_UNLOCKED);
 		}
 	}
 	//------

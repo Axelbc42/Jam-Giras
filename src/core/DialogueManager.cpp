@@ -151,6 +151,8 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_1, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_2, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::RELOJ_1, FileName::RELOJ_2);
+	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_UNLOCKED, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
+
 
 	DialogueManager::Instance()->LoadDialogue(FileName::LOCKED_DOOR, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "DOOR", BLACK);
 
