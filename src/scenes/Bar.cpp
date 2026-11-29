@@ -13,7 +13,7 @@ void Bar::Init()
 	//---Fuentes
 	Font font = AssetManager::Instance()->GetFont(Fonts::MAIN); //Simplemente para poder definir los hovers en las constructoras de los botones
 
-	_clock = Create<GameObject>();
+	_clock = Create<Clickable>();
 	_bigHand = Create<GameObject>();
 	_smallHand = Create<GameObject>();
 
@@ -30,6 +30,7 @@ void Bar::Init()
 	const float hSMHand = 20.f;
 
 	_clock->Configure(asset->GetTexture(Textures::CLOCK), centerX - (wClock / 2.f), centerY - (hClock / 2.f), wClock, hClock);
+	_clock->AddClickDialogue(FileName::RELOJ_1);
 	_bigHand->Configure(asset->GetTexture(Textures::HAND), centerX - (wBigHand / 2.f), centerY - (hBigHand / 2.f), wBigHand, hBigHand, wBigHand / 2.f, hBigHand); //tiene rotacion
 	_smallHand->Configure(asset->GetTexture(Textures::HAND), centerX - (wSMHand / 2.f), centerY - (hSMHand / 2.f), wSMHand, hSMHand, wSMHand / 2.f, hSMHand);
 	//Botones por arriba

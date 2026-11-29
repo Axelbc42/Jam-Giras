@@ -15,7 +15,7 @@ public:
 	void OnExit() override;
 
 private:
-	GameObject* _clock;
+	Clickable* _clock;
 	GameObject* _bigHand;
 	GameObject* _smallHand;
 	Sound _handsTickSFX{};
