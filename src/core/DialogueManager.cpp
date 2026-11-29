@@ -131,6 +131,19 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_2, FileName::BUFON_FINAL_3);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_3, FileName::BUFON_FINAL_4);
 
+	//BAR
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_1, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_2, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_3, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_4, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_5, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_6, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->SetNext(FileName::BAR_1, FileName::BAR_2);
+	DialogueManager::Instance()->SetNext(FileName::BAR_2, FileName::BAR_3);
+	DialogueManager::Instance()->SetNext(FileName::BAR_3, FileName::BAR_4);
+	DialogueManager::Instance()->SetNext(FileName::BAR_4, FileName::BAR_5);
+	DialogueManager::Instance()->SetNext(FileName::BAR_5, FileName::BAR_6);
+
 	//VENTANAS
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 

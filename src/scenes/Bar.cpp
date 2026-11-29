@@ -75,6 +75,10 @@ void Bar::Init()
 		});
 	}
 
+	Clickable* c = Create<Clickable>();
+	c->SetRect(Rectangle{250, 50, 400, 200});
+	c->AddClickDialogue(FileName::BAR_1);
+
 	_estrella.SetTexture(assets->GetTexture(Textures::MAX));
 	_estrella.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 }
