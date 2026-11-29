@@ -126,9 +126,6 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_2, FileName::BUFON_FINAL_3);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_3, FileName::BUFON_FINAL_4);
 
-	DialogueManager::Instance()->SetNext(FileName::FINAL_2, FileName::BUFON_FINAL_1);
-
-
 	//VENTANAS
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 

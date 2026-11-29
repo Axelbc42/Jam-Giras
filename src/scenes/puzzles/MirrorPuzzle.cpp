@@ -22,9 +22,6 @@ void MirrorPuzzle::Init()
     AssetManager* assets = AssetManager::Instance();
     selectedPieceHover = Create<GameObject>();
 
-    _bufon.SetTexture(assets->GetTexture(Textures::BUFON));
-    _bufon.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
-
     for (int i = 0; i < N_PIECES; i++)
     {
         PiezaPuzle* p = Create<PiezaPuzle>(puzzlePos[i]);
@@ -156,6 +153,7 @@ void MirrorPuzzle::OnResolve()
     DoorManager* dm = DoorManager::Instance();
     AssetManager* assets = AssetManager::Instance();
 
+    finish = true;
     DialogueManager::Instance()->OpenText(FileName::FINAL_1);
 }
 
@@ -164,7 +162,15 @@ void MirrorPuzzle::Update(float dt)
 {
     Scene::Update(dt);
 
-    if (correct) return;
+    if (correct) {
+        if (finish && !DialogueManager::Instance()->isActive())
+        {
+            finish = false;
+            SceneManager::Instance()->ChangeScene("FinalScene");
+        }
+
+        return;
+    }
 
     if (IsKeyPressed(KEY_T))
         selectionMode = !selectionMode;
@@ -184,12 +190,10 @@ void MirrorPuzzle::Update(float dt)
     if (destino < 0)
         return;
 
-    if (selectionMode)
-    {
+    if (selectionMode){
         selectedSlot = destino;
     }
-    else
-    {
+    else {
         SwapSlots(selectedSlot, destino);
         selectedSlot = destino;
     }
@@ -223,12 +227,6 @@ void MirrorPuzzle::Draw()
     }
 
     Scene::Draw();
-
-    const std::string& act = DialogueManager::Instance()->GetActive();
-    if (act == FileName::BUFON_FINAL_1 || act == FileName::BUFON_FINAL_2 ||
-        act == FileName::BUFON_FINAL_3 || act == FileName::BUFON_FINAL_4) {
-        _bufon.Draw();
-    }
 
     if (piezas.empty() || correct)
         return;
