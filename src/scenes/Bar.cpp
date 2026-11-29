@@ -67,7 +67,6 @@ void Bar::OnEnter() {
 	auto* s = SceneManager::Instance();
 	//---*Ejemplo de lo que podemos hacer con items o pjs respecto al reloj*---
 	if (s->onDayState()) {
-		_smallHand->SetActive(false);
 	}
 	else {}
 	//------
@@ -79,9 +78,11 @@ void Bar::Update(float dt)
 
 	//---*Ejemplo de lo que podemos hacer con items o pjs respecto al reloj*---
 	const float r = _bigHand->getRotation();
-	if (r == 90.f) { //3 de la tarde;
-		if (!_smallHand->IsActive())
-			_smallHand->SetActive(true);
+	const float r2 = _smallHand->getRotation();
+	if (r == 270.f && r2 == 180.f) { //6 y 45;
+		if (SceneManager::Instance()->onDayState()) {
+			SceneManager::Instance()->ChangeDay(SceneManager::ScheduleState::NIGHT);
+		}
 	}
 	//------
 }
