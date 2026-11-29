@@ -153,6 +153,13 @@ void Game::initGame()
 	NavigationManager::Instance()->AddAdjacents("CallejonEste", { "", "Plaza", "DERCallejonEste", "IZCallejonEste" });
 	NavigationManager::Instance()->AddAdjacents("CallejonNorte", { "", "Plaza", "IZCallejonNorte", "DERCallejonNorte" });
 
+	NavigationManager::Instance()->AddAdjacents("IZCallejonOeste", { "", "", "", "CallejonOeste" });
+	NavigationManager::Instance()->AddAdjacents("DERCallejonOeste", { "", "", "CallejonOeste", "" });
+	NavigationManager::Instance()->AddAdjacents("DERCallejonEste", { "", "", "", "CallejonEste" });
+	NavigationManager::Instance()->AddAdjacents("IZCallejonEste", { "", "", "CallejonEste", "" });
+	NavigationManager::Instance()->AddAdjacents("IZCallejonNorte", { "", "", "", "CallejonNorte" });
+	NavigationManager::Instance()->AddAdjacents("DERCallejonNorte", { "", "", "CallejonNorte", "" });
+
 	NavigationManager::Instance()->AddAdjacents("PuertaBar", { "", "Plaza", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Bar", { "", "Plaza", "MirrorPuzzle", "" });
 	NavigationManager::Instance()->AddAdjacents("MirrorPuzzle", { "", "", "", "Bar" });

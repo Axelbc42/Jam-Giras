@@ -38,9 +38,9 @@ public:
 	void ClearHover() { SetHovered(false); }
 
 	void Update(float dt) override {
-		if (!m_active) return;
-
 		GameObject::Update(dt);
+
+		//if (!m_active) return;
 
 		const bool imguiCapturaRaton = ImGui::GetIO().WantCaptureMouse;
 		SetHovered(!imguiCapturaRaton && Contains(GetMousePosition()));

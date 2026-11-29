@@ -15,6 +15,9 @@ namespace Textures {
 	constexpr const char* CLOCK = "objects/clock.png";
 	constexpr const char* HAND = "objects/hand.png";
 
+	constexpr const char* VALLE = "sprites/Valle_Dialogo.png";
+	constexpr const char* BUFON = "sprites/Bufon_Dialogo.png";
+
 	constexpr const char* COMPLETE_MIRROR = "sprites/mirror.png";
 	constexpr const char* MIRROR_1 = "sprites/mirror1.png";
 	constexpr const char* MIRROR_2 = "sprites/mirror2.png";
@@ -58,27 +61,32 @@ namespace FileName {
 	constexpr const char* DIALOGUE_BOX_2 = "Cuadros de Texto 2.txt";
 	constexpr const char* PLAZA = "La Plaza.txt";
 
+	constexpr const char* BUFON_1 = "Dialogos/BUFON_1.txt";
+	constexpr const char* BUFON_2 = "Dialogos/BUFON_2.txt";
+	constexpr const char* BUFON_3 = "Dialogos/BUFON_3.txt";
+	constexpr const char* BUFON_4 = "Dialogos/BUFON_4.txt";
+
 	//Diálogos
 	constexpr const char* NPC_1 = "NPC_1.txt";
 
 	//Descrpciones inventario
-	constexpr const char* KEY_INFO = "KEY_ITEM_INFO.txt";
-	constexpr const char* DIARY_INFO = "DIARY_ITEM_INFO.txt";
+	constexpr const char* KEY_INFO = "Items/KEY_ITEM_INFO.txt";
+	constexpr const char* DIARY_INFO = "Items/DIARY_ITEM_INFO.txt";
 
 	//Descripcioens nodos diario
-	constexpr const char* LUCES_DE_BOHEMIA_INFO = "LUCES_DE_BOHEMIA_INFO.txt";
-	constexpr const char* CONTEXTO_INFO = "CONTEXTO_INFO.txt";
-	constexpr const char* ESPERPENTO_INFO = "ESPERPENTO_INFO.txt";
-	constexpr const char* ESPEJOS_INFO = "ESPEJOS_INFO.txt";
-	constexpr const char* CANOURO_INFO = "CANOURO_INFO.txt";
+	constexpr const char* LUCES_DE_BOHEMIA_INFO = "Diario/LUCES_DE_BOHEMIA_INFO.txt";
+	constexpr const char* CONTEXTO_INFO = "Diario/CONTEXTO_INFO.txt";
+	constexpr const char* ESPERPENTO_INFO = "Diario/ESPERPENTO_INFO.txt";
+	constexpr const char* ESPEJOS_INFO = "Diario/ESPEJOS_INFO.txt";
+	constexpr const char* CANOURO_INFO = "Diario/CANOURO_INFO.txt";
 
 	//Descripcioens aristas diario
-	constexpr const char* ARISTA_0_1 = "ARISTA_LUCES_DE_BOHEMIA_&_CONTEXTO.txt";
-	constexpr const char* ARISTA_0_2 = "ARISTA_LUCES_DE_BOHEMIA_&_ESPERPENTO.txt";
-	constexpr const char* ARISTA_0_3 = "ARISTA_LUCES_DE_BOHEMIA_&_ESPEJOS.txt";
-	constexpr const char* ARISTA_1_4 = "ARISTA_CANOURO_&_CONTEXTO.txt";
-	constexpr const char* ARISTA_2_4 = "ARISTA_CANOURO_&_ESPERPENTO.txt";
-	constexpr const char* ARISTA_2_3 = "ARISTA_ESPERPENTO_&_ESPEJOS.txt";
+	constexpr const char* ARISTA_0_1 = "Diario/ARISTA_LUCES_DE_BOHEMIA_&_CONTEXTO.txt";
+	constexpr const char* ARISTA_0_2 = "Diario/ARISTA_LUCES_DE_BOHEMIA_&_ESPERPENTO.txt";
+	constexpr const char* ARISTA_0_3 = "Diario/ARISTA_LUCES_DE_BOHEMIA_&_ESPEJOS.txt";
+	constexpr const char* ARISTA_1_4 = "Diario/ARISTA_CANOURO_&_CONTEXTO.txt";
+	constexpr const char* ARISTA_2_4 = "Diario/ARISTA_CANOURO_&_ESPERPENTO.txt";
+	constexpr const char* ARISTA_2_3 = "Diario/ARISTA_ESPERPENTO_&_ESPEJOS.txt";
 
 
 	//Replicar lo de arriba aqui

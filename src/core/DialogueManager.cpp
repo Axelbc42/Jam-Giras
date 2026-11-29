@@ -49,7 +49,16 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::PLAZA, nCenterbox);
 
 	//Dialogos
-	DialogueManager::Instance()->LoadDialogue(FileName::NPC_1, mainbox, 20.f, WHITE, PINK, BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::NPC_1, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_1, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_2, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_3, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_4, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufón");
+
+	DialogueManager::Instance()->SetNext(FileName::BUFON_1, FileName::BUFON_2);
+	DialogueManager::Instance()->SetNext(FileName::BUFON_2, FileName::BUFON_3);
+	DialogueManager::Instance()->SetNext(FileName::BUFON_3, FileName::BUFON_4);
 
 	//Pop-ups Inventario
 	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");

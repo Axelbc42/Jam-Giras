@@ -35,6 +35,27 @@ public:
 	void SetRect(const Rectangle& rect) { m_rect = rect; }
 	void SetPosition(float x, float y) { m_rect.x = x; m_rect.y = y; }
 	void SetSize(float w, float h) { m_rect.width = w; m_rect.height = h; }
+	void SetSizeFromTexture() {
+		m_rect.width = (float)m_texture.width;
+		m_rect.height = (float)m_texture.height;
+	}
+	// Ajusta el objeto para que quepa en 'area' conservando la proporcion de la textura,
+// y lo centra dentro de ella. Llamar DESPUES de SetTexture.
+	void FitInside(const Rectangle& area)
+	{
+		if (m_texture.id == 0 || m_texture.width == 0 || m_texture.height == 0) {
+			TraceLog(LOG_WARNING, "GameObject::FitInside: no hay textura (llamalo despues de SetTexture)");
+			return;
+		}
+
+		const float escala = fminf(area.width / (float)m_texture.width,
+			area.height / (float)m_texture.height);
+
+		m_rect.width = m_texture.width * escala;
+		m_rect.height = m_texture.height * escala;
+		m_rect.x = area.x + (area.width - m_rect.width) / 2.0f;
+		m_rect.y = area.y + (area.height - m_rect.height) / 2.0f;
+	}
 	void SetRotation(float degrees) { m_rotation = degrees; }
 
 	void SetRotationOverload(float degrees) {
