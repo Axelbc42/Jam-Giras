@@ -75,6 +75,8 @@ void Bar::Init()
 
 void Bar::OnEnter() {
 
+	AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::BAR), 3.f);
+
 	auto* s = SceneManager::Instance();
 	//---*Ejemplo de lo que podemos hacer con items o pjs respecto al reloj*---
 	if (s->onDayState()) {
