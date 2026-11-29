@@ -51,10 +51,10 @@ namespace Sounds {
 	constexpr const char* CLICK = "click1.ogg";
 	constexpr const char* OPEN_DOOR = "openDoor.wav";
 	constexpr const char* CLOCK_BELL = "Clock_Bell.wav";
+	constexpr const char* HOVER = "hover.wav";
 }
 
 namespace Musics {
-	//constexpr const char* MENU = "placeholder.mp3";
 	constexpr const char* MENU = "Menu-Leyenda.ogg";
 	constexpr const char* BAR = "Bar-GranVals.ogg";
 	constexpr const char* PLAZA_Y_CALLEJONES = "Plaza-Romanza.ogg";
@@ -62,9 +62,7 @@ namespace Musics {
 }
 
 namespace Fonts {
-	//constexpr const char* MAIN = "MatchaStyle.ttf";
-	//constexpr const char* MAIN = "Handwriting-Regular.otf";
-	constexpr const char* MAIN = "Abbasy Calligraphy Typeface.ttf"; //Este de momento el mejor
+	constexpr const char* MAIN = "Abbasy Calligraphy Typeface.ttf";
 }
 
 namespace FileName {
@@ -171,8 +169,6 @@ public:
 	Font    GetFont(const std::string& name);
 	Shader GetShader(const std::string& name);
 	std::string   GetText(const std::string& name); //todo el contenido
-
-	//GetModel() y GetShader() también se pueden implementar si los necesitamos para modelos 3D y shaders
 
 	void UnloadAll();
 
