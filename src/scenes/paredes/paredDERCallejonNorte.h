@@ -3,6 +3,7 @@
 #include "raylib.h"
 #include "../Scene.h"
 #include "../../entities/Clickable.h"
+#include "../../entities/GameObject.h"
 
 class paredDERCallejonNorte : public Scene
 {
@@ -20,4 +21,6 @@ public:
 private:
     Clickable* mirror = nullptr;
     Font m_font{};
+
+    GameObject _pared;
 };

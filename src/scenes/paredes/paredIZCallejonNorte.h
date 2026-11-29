@@ -20,4 +20,6 @@ public:
 private:
     Clickable* valle = nullptr;
     Font m_font{};
+    GameObject _pared;
+
 };

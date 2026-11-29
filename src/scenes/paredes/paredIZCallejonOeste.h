@@ -20,4 +20,5 @@ public:
 private:
     Interactuable* window = nullptr;
     Font m_font{};
+    GameObject _pared;
 };

@@ -20,4 +20,5 @@ public:
 private:
     Clickable* bufon = nullptr;
     Font m_font{};
+    GameObject _pared;
 };

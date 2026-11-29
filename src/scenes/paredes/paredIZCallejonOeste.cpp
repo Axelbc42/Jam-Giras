@@ -23,6 +23,9 @@ void paredIZCallejonOeste::Init()
 	}
 
 	m_font = assets->GetFont(Fonts::MAIN);
+	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
+	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
+	_pared.SetTint(DARKGRAY);
 }
 
 void paredIZCallejonOeste::OnEnter()
@@ -55,6 +58,7 @@ void paredIZCallejonOeste::OnExit()
 
 void paredIZCallejonOeste::Draw()
 {
+	_pared.Draw();
 	Scene::Draw();
 
 }
