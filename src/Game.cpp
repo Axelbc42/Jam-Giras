@@ -117,6 +117,12 @@ bool Game::initWindow()
 
 void Game::initGame()
 {
+	m_grain = AssetManager::Instance()->GetShader("Grain.fs");
+	m_locTime = GetShaderLocation(m_grain, "time");
+	int locIntensity = GetShaderLocation(m_grain, "intensity");
+	float intensity = 0.07f;
+	SetShaderValue(m_grain, locIntensity, &intensity, SHADER_UNIFORM_FLOAT);
+
 	SceneManager::Instance();
 	NavigationManager::Instance()->Init();
 	DialogueManager::Instance()->Init(); //Cargan los textos etc
@@ -230,11 +236,17 @@ void Game::draw() //Imp mantener este orden
 	EndMode2D();
 	EndTextureMode();
 
+	float t = (float)GetTime();
+	SetShaderValue(m_grain, m_locTime, &t, SHADER_UNIFORM_FLOAT);
+	BeginShaderMode(m_grain);
+
 	// La textura, escalada a la ventana
 	DrawTexturePro(m_target.texture,
 		{ 0, 0, (float)m_target.texture.width, -(float)m_target.texture.height },
 		{ m_offX, m_offY, GameConstants::kScreenWidth * m_scale, GameConstants::kScreenHeight * m_scale },
 		{ 0, 0 }, 0.f, WHITE);
+
+	EndShaderMode();
 
 #ifdef GAME_DEBUG
 	if (m_debug) drawDebugUI();

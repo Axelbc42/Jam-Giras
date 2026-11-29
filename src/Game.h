@@ -43,6 +43,9 @@ private:
 
     float m_renderScale = 1.f;//para reescalar el texto
 
+    //Shader global
+    Shader m_grain{}; int m_locTime = -1;
+
     // --- Depuracion ---
     bool m_debug = true;         // F1 muestra/oculta el panel de ImGui
     bool m_showImGuiDemo = false;

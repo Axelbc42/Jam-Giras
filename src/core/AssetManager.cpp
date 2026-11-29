@@ -126,6 +126,19 @@ std::string AssetManager::GetText(const std::string& name) //Solo abre el archiv
 	return it->second;
 }
 
+
+Shader AssetManager::GetShader(const std::string& name)
+{
+	auto it = m_shaders.find(name);
+	if (it == m_shaders.end())
+	{
+		Shader sh = LoadShader(nullptr, (m_root + "shaders/" + name).c_str()); // nullptr = vertex shader por defecto
+		it = m_shaders.insert({ name, sh }).first;
+	}
+	return it->second;
+}
+
+
 // ---------------------------------------------------------------
 // Descarga
 // ---------------------------------------------------------------
@@ -135,11 +148,12 @@ void AssetManager::UnloadAll()
 	for (auto& kv : m_sounds)   UnloadSound(kv.second);
 	for (auto& kv : m_musics)   UnloadMusicStream(kv.second);
 	for (auto& kv : m_fonts)    UnloadFont(kv.second);
-
+	for (auto& kv : m_shaders) UnloadShader(kv.second);
 
 	m_textures.clear();
 	m_sounds.clear();
 	m_musics.clear();
 	m_fonts.clear();
 	m_texts.clear();
+	m_shaders.clear();
 }
