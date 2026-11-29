@@ -10,8 +10,4 @@ En este segundo y último tipo, solo se muestra una porción de la información.
 .
 .
 .
-.
-.
-.
-.
 Bien hecho, puedes continuar.
