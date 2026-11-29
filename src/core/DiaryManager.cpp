@@ -25,7 +25,7 @@ void DiaryManager::Release()
 void DiaryManager::Init()
 {
 	_diary = static_cast<Diary*>(SceneManager::Instance()->GetScene("Diary"));
-	_nodes.resize(_diary->GetNodesSize(), false);
+	_nodes.resize(_diary->GetNodesSize(), true);
 }
 
 void DiaryManager::Unload()

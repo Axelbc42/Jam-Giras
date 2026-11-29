@@ -55,6 +55,5 @@ private:
     int selectedSlot = 0;
     GameObject* selectedPieceHover;
     bool correct = false;
-
-    GameObject _bufon;
+    bool finish = false;
 };
