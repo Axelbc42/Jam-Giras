@@ -11,6 +11,8 @@ void Bar::Init()
 	_handsTickSFX = AssetManager::Instance()->GetSound(Sounds::CLICK);
 	//---Texturas
 	Texture2D btnTex = AssetManager::Instance()->GetTexture(Textures::BUTON1);
+	_backgroundHS = { 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight };
+	_background = AssetManager::Instance()->GetTexture(Textures::BACKGROUND_BAR);
 	//---Fuentes
 	Font font = AssetManager::Instance()->GetFont(Fonts::MAIN); //Simplemente para poder definir los hovers en las constructoras de los botones
 
@@ -113,6 +115,8 @@ void Bar::OnExit() {
 
 void Bar::Draw()
 {
+	DrawTexturePro(_background, { 0, 0, (float)_background.width, (float)_background.height },
+		_backgroundHS, { 0, 0 }, 0.0f, WHITE);
 	Scene::Draw();
 
 	const std::string& act = DialogueManager::Instance()->GetActive();

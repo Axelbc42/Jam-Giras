@@ -266,6 +266,7 @@ void Game::draw() //Imp mantener este orden
 
 void Game::drawDebugUI()
 {
+#ifdef GAME_DEBUG //Por si le da F1 en release? no se
 	ImGui::Begin("Depuracion");
 	if (ImGui::Button("Cerrar app")) {
 		m_quit = true;
@@ -296,6 +297,7 @@ void Game::drawDebugUI()
 	ImGui::End();
 	if (m_showImGuiDemo)
 		ImGui::ShowDemoWindow(&m_showImGuiDemo);
+#endif
 }
 
 

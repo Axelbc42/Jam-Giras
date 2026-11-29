@@ -5,6 +5,8 @@
 #include "raylib.h"
 
 namespace Textures {
+
+	constexpr const char* BACKGROUND_BAR = "backgrounds/Bar.png";
 	constexpr const char* BACKGROUND_MENU = "backgrounds/MenuBG.png";
 
 	constexpr const char* BACKGROUND_PLAZA_DIA = "backgrounds/Plaza_day_1k.png";
@@ -96,6 +98,7 @@ namespace FileName {
 	constexpr const char* VALLE_2 = "Dialogos/VALLE_2.txt";
 	constexpr const char* VALLE_3 = "Dialogos/VALLE_3.txt";
 	constexpr const char* VALLE_4 = "Dialogos/VALLE_4.txt";
+	constexpr const char* VALLE_5 = "Dialogos/VALLE_5.txt";
 
 	constexpr const char* MAX_ESTRELLA_1 = "Dialogos/MAX_ESTRELLA_1.txt";
 	constexpr const char* MAX_ESTRELLA_2 = "Dialogos/MAX_ESTRELLA_2.txt";
@@ -103,6 +106,7 @@ namespace FileName {
 
 	constexpr const char* MANUEL_MURGUIA_1 = "Dialogos/MANUEL_MURGUIA_1.txt";
 	constexpr const char* MANUEL_MURGUIA_2 = "Dialogos/MANUEL_MURGUIA_2.txt";
+	constexpr const char* MANUEL_MURGUIA_3 = "Dialogos/MANUEL_MURGUIA_3.txt";
 
 	constexpr const char* FINAL_1 = "Final/FINAL_1.txt";
 	constexpr const char* FINAL_2 = "Final/FINAL_2.txt";

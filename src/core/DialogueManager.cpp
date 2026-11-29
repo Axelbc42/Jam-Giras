@@ -100,9 +100,11 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_3, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_4, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_5, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::VALLE_1, FileName::VALLE_2);
 	DialogueManager::Instance()->SetNext(FileName::VALLE_2, FileName::VALLE_3);
 	DialogueManager::Instance()->SetNext(FileName::VALLE_3, FileName::VALLE_4);
+	DialogueManager::Instance()->SetNext(FileName::VALLE_4, FileName::VALLE_5);
 
 	DialogueManager::Instance()->LoadDialogue(FileName::MAX_ESTRELLA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Max Estrella");
 	DialogueManager::Instance()->LoadDialogue(FileName::MAX_ESTRELLA_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Max Estrella");
@@ -112,7 +114,9 @@ void DialogueManager::Init() {
 
 	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
 	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
+	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_3, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
 	DialogueManager::Instance()->SetNext(FileName::MANUEL_MURGUIA_1, FileName::MANUEL_MURGUIA_2);
+	DialogueManager::Instance()->SetNext(FileName::MANUEL_MURGUIA_2, FileName::MANUEL_MURGUIA_3);
 
 	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_1, introSmall, 22.f, cream, nightHead, night, mainFont, "¿?", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_2, introSmall, 22.f, cream, nightHead, night, mainFont, "¿?", gold);
@@ -161,12 +165,12 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::ESPEJOS_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "ESPEJOS");
 	DialogueManager::Instance()->LoadDialogue(FileName::CANOURO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "CANOURO");
 
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_1, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_2, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_3, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_1_4, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_3, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_4, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_1, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "Pista");
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_2, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "Pista");
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_3, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "Pista");
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_1_4, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "Pista");
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_3, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "Pista");
+	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_4, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "Pista");
 
 
 	//Creditos
