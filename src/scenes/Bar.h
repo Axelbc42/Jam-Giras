@@ -19,4 +19,8 @@ private:
 	GameObject* _bigHand;
 	GameObject* _smallHand;
 	Sound _handsTickSFX{};
+
+	Clickable* silueta = nullptr;
+	GameObject _estrella;
+
 };

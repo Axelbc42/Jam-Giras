@@ -60,7 +60,17 @@ void Bar::Init()
 		_smallHand->SetRotationOverload(30.f);
 		}, btnTex, BLACK, font, DARKGRAY);
 
+	AssetManager* assets = AssetManager::Instance();
 
+	if (silueta == nullptr){
+		silueta = Create<Clickable>();
+		silueta->SetTexture(assets->GetTexture(Textures::MAX_SILUETA));
+		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
+		silueta->AddClickDialogue(FileName::MAX_ESTRELLA_1);
+	}
+
+	_estrella.SetTexture(assets->GetTexture(Textures::MAX));
+	_estrella.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 }
 
 void Bar::OnEnter() {
@@ -68,9 +78,11 @@ void Bar::OnEnter() {
 	auto* s = SceneManager::Instance();
 	//---*Ejemplo de lo que podemos hacer con items o pjs respecto al reloj*---
 	if (s->onDayState()) {
+		silueta->SetActive(true);
 	}
-	else {}
-	//------
+	else {
+		silueta->SetActive(false);
+	}
 }
 
 void Bar::Update(float dt)
@@ -97,6 +109,11 @@ void Bar::Draw()
 {
 	Scene::Draw();
 
+	const std::string& act = DialogueManager::Instance()->GetActive();
+	if (act == FileName::MAX_ESTRELLA_1 || act == FileName::MAX_ESTRELLA_2 ||
+		act == FileName::MAX_ESTRELLA_3) {
+		_estrella.Draw();
+	}
 }
 
 void Bar::Release()
