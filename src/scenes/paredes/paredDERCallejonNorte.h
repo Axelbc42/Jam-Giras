@@ -2,7 +2,7 @@
 
 #include "raylib.h"
 #include "../Scene.h"
-
+#include "../../entities/Clickable.h"
 
 class paredDERCallejonNorte : public Scene
 {
@@ -15,13 +15,9 @@ public:
     void DrawDebugUI() override;
     void OnEnter() override;
     void Update(float dt) override;
-    void OnExit() override; //Provisional de momento para cerrar los textos
+    void OnExit() override; 
 
 private:
-    GameObject* m_plaza = nullptr;
-    Clickable* _diary = nullptr;
+    Clickable* mirror = nullptr;
     Font m_font{};
-
-    bool tutorialShown = false;
-    bool pendingTutorial = false;
 };

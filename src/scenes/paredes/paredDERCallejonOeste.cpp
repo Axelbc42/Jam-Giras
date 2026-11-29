@@ -29,7 +29,7 @@ void paredDERCallejonOeste::OnEnter()
 {
 
 	if (SceneManager::Instance()->onDayState()) {
-
+		bufon->SetActive(true);
 	}
 	else {
 		bufon->SetActive(false);

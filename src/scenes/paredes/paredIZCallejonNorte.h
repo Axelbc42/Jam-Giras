@@ -1,5 +1,8 @@
+#pragma once
+
 #include "raylib.h"
 #include "../Scene.h"
+#include "../../entities/Clickable.h"
 
 class paredIZCallejonNorte : public Scene
 {
@@ -15,10 +18,6 @@ public:
     void OnExit() override; //Provisional de momento para cerrar los textos
 
 private:
-    GameObject* m_plaza = nullptr;
-    Clickable* _diary = nullptr;
+    Clickable* valle = nullptr;
     Font m_font{};
-
-    bool tutorialShown = false;
-    bool pendingTutorial = false;
 };

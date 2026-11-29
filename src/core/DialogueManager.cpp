@@ -59,10 +59,10 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->SetNext(FileName::BUFON_2, FileName::BUFON_3);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_3, FileName::BUFON_4);
 
-	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
-	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
-	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_3, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
-	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_4, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle");
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_3, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_4, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::VALLE_1, FileName::VALLE_2);
 	DialogueManager::Instance()->SetNext(FileName::VALLE_2, FileName::VALLE_3);
 	DialogueManager::Instance()->SetNext(FileName::VALLE_3, FileName::VALLE_4);
@@ -76,6 +76,23 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
 	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
 	DialogueManager::Instance()->SetNext(FileName::MANUEL_MURGUIA_1, FileName::MANUEL_MURGUIA_2);
+
+	//VENTANAS
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_2_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_2_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Mujer");
+	DialogueManager::Instance()->SetNext(FileName::VENTANA_2_1, FileName::VENTANA_2_2);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_3_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Mujer");
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_3_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+	DialogueManager::Instance()->SetNext(FileName::VENTANA_3_1, FileName::VENTANA_3_2);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_4, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_5, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_6, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_7, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+
 
 	//Pop-ups Inventario
 	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");

@@ -18,6 +18,8 @@ namespace Textures {
 	constexpr const char* VALLE = "sprites/Valle_Dialogo.png";
 	constexpr const char* BUFON = "sprites/Bufon_Dialogo.png";
 
+	constexpr const char* WINDOW = "sprites/window.png";
+
 	constexpr const char* COMPLETE_MIRROR = "sprites/mirror.png";
 	constexpr const char* MIRROR_1 = "sprites/mirror1.png";
 	constexpr const char* MIRROR_2 = "sprites/mirror2.png";
@@ -77,6 +79,18 @@ namespace FileName {
 
 	constexpr const char* MANUEL_MURGUIA_1 = "Dialogos/MANUEL_MURGUIA_1.txt";
 	constexpr const char* MANUEL_MURGUIA_2 = "Dialogos/MANUEL_MURGUIA_2.txt";
+
+	//VENTANAS
+	constexpr const char* VENTANA_1 = "Ventanas/VENTANA_1.txt";
+	constexpr const char* VENTANA_2_1 = "Ventanas/VENTANA_2_1.txt";
+	constexpr const char* VENTANA_2_2 = "Ventanas/VENTANA_2_2.txt";
+	constexpr const char* VENTANA_3_1 = "Ventanas/VENTANA_3_1.txt";
+	constexpr const char* VENTANA_3_2 = "Ventanas/VENTANA_3_2.txt";
+	constexpr const char* VENTANA_4 = "Ventanas/VENTANA_4.txt";
+	constexpr const char* VENTANA_5 = "Ventanas/VENTANA_5.txt";
+	constexpr const char* VENTANA_6 = "Ventanas/VENTANA_6.txt";
+	constexpr const char* VENTANA_7 = "Ventanas/VENTANA_7.txt";
+
 
 	//Diálogos
 	constexpr const char* NPC_1 = "NPC_1.txt";
