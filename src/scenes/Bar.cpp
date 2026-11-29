@@ -82,6 +82,7 @@ void Bar::Update(float dt)
 	const float r2 = _smallHand->getRotation();
 	if (r == 270.f && r2 == 180.f) { //6 y 45;
 		if (SceneManager::Instance()->onDayState()) {
+			AudioManager::Instance()->PlaySound(AssetManager::Instance()->GetSound(Sounds::CLOCK_BELL));
 			SceneManager::Instance()->ChangeDay(SceneManager::ScheduleState::NIGHT);
 		}
 	}
