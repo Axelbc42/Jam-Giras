@@ -28,8 +28,8 @@ namespace Textures {
 
 	constexpr const char* ITEM_KEY_1 = "objects/key1_small.png";
 	constexpr const char* ITEM_KEY_2 = "objects/key2_small.png";
-	constexpr const char* CLOSED_DOOR = "objects/closedDoor.png";
-	constexpr const char* OPENED_DOOR = "objects/openedDoor.png";
+	constexpr const char* CLOSED_DOOR = "backgrounds/Door_day.png";
+	constexpr const char* OPENED_DOOR = "backgrounds/Door_open_day.png";
 	constexpr const char* CLOCK = "objects/clock.png";
 	constexpr const char* HAND = "objects/hand.png";
 
