@@ -204,6 +204,8 @@ void Game::update(float dt)
 	CursorState::BeginFrame();
 	DialogueManager::Instance()->Update(dt);
 	SceneManager::Instance()->Update(dt);
+	AudioManager::Instance()->Update(dt);
+
 	if (!SceneManager::Instance()->IsFading()) {
 		NavigationManager::Instance()->Update(dt);
 		Inventory::Instance()->Update(dt);

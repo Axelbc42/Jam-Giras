@@ -1,7 +1,9 @@
 #include "AudioManager.h"
+#include "AssetManager.h"
 
 #include <string.h>
 #include <assert.h>
+#include <cmath>
 
 AudioManager* AudioManager::_instance = nullptr;
 
@@ -9,6 +11,11 @@ void AudioManager::Init() {
     InitAudioDevice();
     assert(IsAudioDeviceReady());
     SetGlobalVolume(1.0f);
+
+    //---Cargar canciones (para que no tarde en hacerlo en las escenas)
+    AssetManager::Instance()->GetMusic(Musics::MENU);
+    AssetManager::Instance()->GetMusic(Musics::PLAZA_Y_CALLEJONES);
+    AssetManager::Instance()->GetMusic(Musics::BAR);
 }
 
 void AudioManager::Release() {
@@ -93,4 +100,52 @@ void AudioManager::SetGlobalVolume(float volume) {
 
 float AudioManager::GetGlobalVolume() {
     return GetMasterVolume();
+}
+
+void AudioManager::CrossfadeTo(Music next, float seconds)
+{
+    // Misma pista que ya suena o que ya esta entrando: no reiniciar
+    if (_hasCur && !_fading && _cur.stream.buffer == next.stream.buffer) return;
+    if (_fading && _next.stream.buffer == next.stream.buffer) return;
+
+    // Si pedimos otra pista a mitad de un fundido, cortamos la que salia
+    if (_fading) {
+        if (_hasCur) StopMusicStream(_cur);
+        _cur = _next;
+        _hasCur = true;
+    }
+
+    _next = next;
+    SetMusicVolume(_next, 0.f);
+    PlayMusicStream(_next);
+    _fadeT = 0.f;
+    _fadeDur = fmaxf(0.01f, seconds);
+    _fading = true;
+}
+
+void AudioManager::Update(float dt)
+{
+    if (_hasCur) UpdateMusicStream(_cur);
+
+    if (_fading)
+    {
+        UpdateMusicStream(_next);
+        _fadeT += dt;
+        float k = fminf(_fadeT / _fadeDur, 1.f);
+
+        // potencia constante: no baja el volumen a mitad del fundido
+        if (_hasCur) SetMusicVolume(_cur, cosf(k * PI / 2.f) * musicVolume);
+        SetMusicVolume(_next, sinf(k * PI / 2.f) * musicVolume);
+
+        if (k >= 1.f) {
+            if (_hasCur) StopMusicStream(_cur);
+            _cur = _next;
+            _hasCur = true;
+            _fading = false;
+        }
+    }
+    else if (_hasCur) {
+        // sin fundido, la pista sigue el slider de opciones en vivo
+        SetMusicVolume(_cur, musicVolume);
+    }
 }

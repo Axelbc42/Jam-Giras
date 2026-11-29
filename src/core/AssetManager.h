@@ -54,7 +54,11 @@ namespace Sounds {
 }
 
 namespace Musics {
-	constexpr const char* MENU = "placeholder.mp3";
+	//constexpr const char* MENU = "placeholder.mp3";
+	constexpr const char* MENU = "Menu-Leyenda.ogg";
+	constexpr const char* BAR = "Bar-GranVals.ogg";
+	constexpr const char* PLAZA_Y_CALLEJONES = "Plaza-Romanza.ogg";
+
 }
 
 namespace Fonts {
@@ -134,7 +138,7 @@ namespace FileName {
 	//Creditos
 	constexpr const char* CRED_ARTE = "Creditos/Arte y narrativa.txt";
 	constexpr const char* CRED_PROG = "Creditos/Programadores.txt";
-	constexpr const char* CRED_DOMINIO = "Creditos/Dominio público.txt";
+	constexpr const char* CRED_DOMINIO = "Creditos/Dominio publico.txt";
 	constexpr const char* CRED_ASSETS = "Creditos/Assets de terceros.txt";
 
 	//Replicar lo de arriba aqui (para debug)

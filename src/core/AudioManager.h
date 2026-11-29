@@ -54,9 +54,17 @@ public:
     float GetSFXVolume() { return SFXVolume; }
     float GetMusicVolume() { return musicVolume; }
 
+    void CrossfadeTo(Music next, float seconds = 1.5f);
+    void Update(float dt);
 
     inline static float SFXVolume = 0.5f; // Volumen global del sonido
     inline static float musicVolume = 0.5f; // Volumen global de la musica
+
+private: //Para el crossfade
+    Music _cur{}, _next{};
+    bool _hasCur = false;
+    bool _fading = false;
+    float _fadeT = 0.f, _fadeDur = 1.f;
 };
 
 #endif //_H_AUDIO_MANAGER_H_

@@ -34,7 +34,7 @@ void PlazaScene::Init()
 			SceneManager::Instance()->ChangeUIActive();
 			SceneManager::Instance()->ChangeToLastScene();
 		}
-	};
+		};
 
 	_diary->AddCallback([this, abrirDiario]() {
 		Inventory::Instance()->AddObject(_diary, FileName::DIARY_INFO);
@@ -56,6 +56,9 @@ void PlazaScene::Init()
 
 void PlazaScene::OnEnter()
 {
+
+	AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::PLAZA_Y_CALLEJONES), 3.f);
+
 	//Generico--NONE
 	if (!tutorialShown)
 		pendingTutorial = true;
@@ -71,7 +74,7 @@ void PlazaScene::OnEnter()
 	else {
 
 		if (Inventory::Instance()->isItemAtInventory(_diary)) return;
-		
+
 		_diary->SetActive(false);
 	}
 }

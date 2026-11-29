@@ -16,6 +16,7 @@ void MainMenu::Init()
 	_background = AssetManager::Instance()->GetTexture(Textures::BACKGROUND_MENU);
 	m_font = AssetManager::Instance()->GetFont(Fonts::MAIN);
 	_backgroundHS = { 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight };
+	_music = AssetManager::Instance()->GetMusic(Musics::MENU);
 
 	_inkP = { 40, 30, 60, 255 };
 	float size = 34.f;
@@ -62,6 +63,10 @@ void MainMenu::Init()
 		}, Texture2D{}, _inkP, m_font);
 
 	SetBotones();
+}
+
+void MainMenu::OnEnter() {
+	AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::MENU), 0.f);
 }
 
 void MainMenu::SetBotones()

@@ -13,7 +13,7 @@ public:
 	void Draw() override;
 	void DrawDebugUI() override;
 	void Release() override;
-
+	void OnEnter() override;
 	void SetBotones();
 private:
 	Texture2D _background{};
@@ -21,6 +21,7 @@ private:
 	Sound _clickSound{};
 	Font m_font{};
 	Color _inkP{};
+	Music _music{};
 
 	bool _enOpciones = false;
 	Button* _bJugar = nullptr;
