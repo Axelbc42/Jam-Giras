@@ -31,7 +31,7 @@ private:
 
 	//Por si es texto y no una img
 	struct Title {
-		const char* _titulo = "EL HUESAZO";
+		const char* _titulo = "GROTESK";
 		Vector2 _pos{ 220.f,110.f };
 		const float _tSize = 64.f;
 		const float _spacing = 4.f;
