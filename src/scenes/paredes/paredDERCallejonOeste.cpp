@@ -16,7 +16,7 @@ void paredDERCallejonOeste::Init()
 	if (silueta == nullptr)
 	{
 		silueta = Create<Clickable>();
-		silueta->SetTexture(assets->GetTexture(Textures::BUFON));
+		silueta->SetTexture(assets->GetTexture(Textures::BUFON_SILUETA));
 		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
 		silueta->AddClickDialogue(FileName::BUFON_1);
 

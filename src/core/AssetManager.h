@@ -17,7 +17,13 @@ namespace Textures {
 	constexpr const char* HAND = "objects/hand.png";
 
 	constexpr const char* VALLE = "sprites/Valle_Dialogo.png";
+	constexpr const char* VALLE_SILUETA = "sprites/Valle_Silueta.png";
 	constexpr const char* BUFON = "sprites/Bufon_Dialogo.png";
+	constexpr const char* BUFON_SILUETA = "sprites/Bufon_Silueta.png";
+	constexpr const char* MAX = "sprites/Max_Dialogo.png";
+	constexpr const char* MAX_SILUETA = "sprites/Max_Silueta.png";
+	constexpr const char* MURGUIA = "sprites/Murguia_Dialogo.png";
+	constexpr const char* MIRGUIA_SILUETA = "sprites/Murguia_Silueta.png";
 
 	constexpr const char* WINDOW = "sprites/window.png";
 

@@ -23,7 +23,7 @@ void HabitacionNoroeste::Init()
 	{
 		mirror = Create<Clickable>();
 		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
-		mirror->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
+		mirror->FitInside(Rectangle{ 375.f, 65.f, 500.0f, 350.0f});
 	}
 
 }
