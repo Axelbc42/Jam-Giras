@@ -27,6 +27,7 @@ void paredIZCallejonEste::Init()
 	d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));
 	d->SetOpenTex(assets->GetTexture(Textures::OPENED_DOOR));
 	d->SetScene("HabitacionNoreste");
+	d->SetCurrentScene(m_name);
 	d->SetRect(Rectangle{ 200.0f, 170.0f, 250.0f, 450.0f });
 	Adopt(d);
 
