@@ -5,9 +5,17 @@
 #include "raylib.h"
 
 namespace Textures {
-	constexpr const char* BACKGROUND_PLAZA = "backgrounds/Plaza.png";
 	constexpr const char* BACKGROUND_MENU = "backgrounds/MenuBG.png";
-	constexpr const char* WALL = "backgrounds/Pared.png";
+
+	constexpr const char* BACKGROUND_PLAZA_DIA = "backgrounds/Plaza_day_1k.png";
+	constexpr const char* BACKGROUND_PLAZA_NOCHE = "backgrounds/Plaza_night_1k.png";
+	constexpr const char* BACKGROUND_FRONT_DIA = "backgrounds/Front_day_1k.png";
+	constexpr const char* BACKGROUND_FRONT_NOCHE = "backgrounds/Front_night_1k.png";
+	constexpr const char* BACKGROUND_LEFT_DIA = "backgrounds/Left_day_1k.png";
+	constexpr const char* BACKGROUND_LEFT_NOCHE = "backgrounds/Left_night_1k.png";
+	constexpr const char* BACKGROUND_RIGHT_DIA = "backgrounds/right_day_1k.png";
+	constexpr const char* BACKGROUND_RIGHT_NOCHE = "backgrounds/right_night_1k.png";
+	constexpr const char* WALL = "backgrounds/Brick_Wall.png";
 
 	constexpr const char* ITEM_KEY_1 = "objects/key1.png";
 	constexpr const char* ITEM_KEY_2 = "objects/key2.png";

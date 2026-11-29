@@ -10,17 +10,11 @@ public:
     void Draw() override;
     void DrawDebugUI() override;
     void Release() override;
+    void OnEnter() override;
 
 private:
     //pa depurar
-
-    Texture2D m_background{};
-    Rectangle m_hotspot{};
-    Texture m_hotspotTexture{};
+    GameObject* m_background;
     Font m_font{};
-    Sound clickSound;
-    bool m_hotspotHover = false;
-    std::string m_message;
-    float m_messageTimer = 0.0f;
 };
 
