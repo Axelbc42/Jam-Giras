@@ -43,12 +43,7 @@ void paredDERCallejonEste::Init()
 
 void paredDERCallejonEste::OnEnter()
 {
-	if (SceneManager::Instance()->onDayState()) {
-		window->SetActive(true);
-	}
-	else {
-		window->SetActive(true);
-	}
+
 }
 
 void paredDERCallejonEste::Update(float dt)
@@ -57,7 +52,13 @@ void paredDERCallejonEste::Update(float dt)
 	if (window->IsHovered()) {
 		DiaryManager::Instance()->SetActiveNode(CONTEXTO, true);
 	}
-	
+
+	if (SceneManager::Instance()->onDayState()) {
+		_pared.SetTint(WHITE);
+	}
+	else {
+		_pared.SetTint(DARKGRAY);
+	}
 }
 
 void paredDERCallejonEste::OnExit()
@@ -81,6 +82,10 @@ void paredDERCallejonEste::Draw()
 	if (act == FileName::MANUEL_MURGUIA_1 || act == FileName::MANUEL_MURGUIA_2 ||
 		act == FileName::MANUEL_MURGUIA_3) {
 		_manuelMurguia.Draw();
+	}
+
+	if (SceneManager::Instance()->onDayState()) {
+		
 	}
 }
 

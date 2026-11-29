@@ -62,6 +62,12 @@ void paredDERCallejonNorte::OnEnter()
 void paredDERCallejonNorte::Update(float dt)
 {
 	Scene::Update(dt);
+	if (SceneManager::Instance()->onDayState()) {
+		_pared.SetTint(WHITE);
+	}
+	else {
+		_pared.SetTint(DARKGRAY);
+	}
 }
 
 void paredDERCallejonNorte::OnExit()

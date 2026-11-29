@@ -14,10 +14,10 @@ public:
     void Draw() override;
     void Release() override;
     void DrawDebugUI() override;
+    void OnEnter() override;
 
 private:
-    Clickable* m_plaza = nullptr;
-
+    GameObject* m_background;
     Sound clickSound{};
     Font m_font{};
 
