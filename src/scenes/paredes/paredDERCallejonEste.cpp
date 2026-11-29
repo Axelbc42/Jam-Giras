@@ -7,6 +7,7 @@
 #include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void paredDERCallejonEste::Init()
@@ -26,6 +27,9 @@ void paredDERCallejonEste::Init()
 		silueta->SetTexture(assets->GetTexture(Textures::MIRGUIA_SILUETA));
 		silueta->FitInside(Rectangle{ 500.0f, 200.0f, 600.0f, 500.0f });
 		silueta->AddClickDialogue(FileName::MANUEL_MURGUIA_1);
+		silueta->AddCallback([]() {
+			DiaryManager::Instance()->SetActiveNode(CANOURO, true);
+		});
 	}
 
 	_manuelMurguia.SetTexture(assets->GetTexture(Textures::MURGUIA));
@@ -50,6 +54,10 @@ void paredDERCallejonEste::OnEnter()
 void paredDERCallejonEste::Update(float dt)
 {
 	Scene::Update(dt);
+	if (window->IsHovered()) {
+		DiaryManager::Instance()->SetActiveNode(CONTEXTO, true);
+	}
+	
 }
 
 void paredDERCallejonEste::OnExit()

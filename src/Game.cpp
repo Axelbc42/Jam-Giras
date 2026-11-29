@@ -128,9 +128,12 @@ void Game::initGame()
 
 	SceneManager::Instance();
 	NavigationManager::Instance()->Init();
-	DialogueManager::Instance()->Init(); //Cargan los textos etc
+	DialogueManager::Instance()->Init();
 	DoorManager::Instance()->Init();
 	Inventory::Instance()->Init();
+
+	SceneManager::Instance()->AddScene(new Diary("Diary"));
+	DiaryManager::Instance()->Init();
 
 	SceneManager::Instance()->AddScene(new MainMenu("Menu"));
 	SceneManager::Instance()->AddScene(new PlazaScene("Plaza"));
@@ -151,11 +154,8 @@ void Game::initGame()
 	SceneManager::Instance()->AddScene(new PuertaBar("PuertaBar"));
 	SceneManager::Instance()->AddScene(new Bar("Bar"));
 	SceneManager::Instance()->AddScene(new PauseMenu("PauseMenu"));
-	SceneManager::Instance()->AddScene(new Diary("Diary"));
 	SceneManager::Instance()->AddScene(new MirrorPuzzle("MirrorPuzzle"));
 	SceneManager::Instance()->AddScene(new Creditos("Creditos"));
-
-	DiaryManager::Instance()->Init();
 
 	NavigationManager::Instance()->AddAdjacents("Menu", { "", "", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Plaza", { "CallejonNorte", "PuertaBar", "CallejonOeste", "CallejonEste" });
@@ -231,7 +231,7 @@ void Game::draw() //Imp mantener este orden
 	BeginMode2D(Camera2D{ { 0, 0 },{ 0, 0 }, 0.f, m_renderScale });
 
 	SceneManager::Instance()->Draw();
-	if (!SceneManager::Instance()->IsFading()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
 		NavigationManager::Instance()->Draw();
 	}
 	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" &&

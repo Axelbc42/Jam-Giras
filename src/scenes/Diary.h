@@ -15,7 +15,7 @@ enum NodeId {
 
 struct Node
 {
-    bool active = true;
+    bool active = false;
     Vector2 pos{};
     Clickable button{};
 };

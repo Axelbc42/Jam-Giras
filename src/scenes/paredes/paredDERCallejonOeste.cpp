@@ -6,6 +6,7 @@
 #include "../../core/DoorManager.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void paredDERCallejonOeste::Init()
@@ -19,6 +20,9 @@ void paredDERCallejonOeste::Init()
 		silueta->SetTexture(assets->GetTexture(Textures::BUFON_SILUETA));
 		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
 		silueta->AddClickDialogue(FileName::BUFON_1);
+		silueta->AddCallback([]() {
+			DiaryManager::Instance()->SetActiveNode(ESPERPENTO, true);
+		});
 
 		Door* d = dm->GetDoor(1);
 		d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));

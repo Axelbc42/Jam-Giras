@@ -84,6 +84,7 @@ namespace FileName {
 	constexpr const char* BUFON_2 = "Dialogos/BUFON_2.txt";
 	constexpr const char* BUFON_3 = "Dialogos/BUFON_3.txt";
 	constexpr const char* BUFON_4 = "Dialogos/BUFON_4.txt";
+	constexpr const char* BUFON_5 = "Dialogos/BUFON_5.txt";
 
 	constexpr const char* VALLE_1 = "Dialogos/VALLE_1.txt";
 	constexpr const char* VALLE_2 = "Dialogos/VALLE_2.txt";
@@ -96,6 +97,13 @@ namespace FileName {
 
 	constexpr const char* MANUEL_MURGUIA_1 = "Dialogos/MANUEL_MURGUIA_1.txt";
 	constexpr const char* MANUEL_MURGUIA_2 = "Dialogos/MANUEL_MURGUIA_2.txt";
+
+	constexpr const char* FINAL_1 = "Final/FINAL_1.txt";
+	constexpr const char* FINAL_2 = "Final/FINAL_2.txt";
+	constexpr const char* BUFON_FINAL_1 = "Final/BUFON_FINAL_1.txt";
+	constexpr const char* BUFON_FINAL_2 = "Final/BUFON_FINAL_2.txt";
+	constexpr const char* BUFON_FINAL_3 = "Final/BUFON_FINAL_3.txt";
+	constexpr const char* BUFON_FINAL_4 = "Final/BUFON_FINAL_4.txt";
 
 	//VENTANAS
 	constexpr const char* VENTANA_1 = "Ventanas/VENTANA_1.txt";

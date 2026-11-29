@@ -23,4 +23,5 @@ private:
 
     bool tutorialShown = false;
     bool pendingTutorial = false;
+    bool introRunning = false;
 };
