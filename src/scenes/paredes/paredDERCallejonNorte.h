@@ -20,6 +20,7 @@ public:
 
 private:
     Font m_font{};
-
+    Clickable* silueta = nullptr;
+    GameObject _valleInclan;
     GameObject _pared;
 };

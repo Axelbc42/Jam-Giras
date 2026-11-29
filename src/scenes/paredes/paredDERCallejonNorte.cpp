@@ -14,6 +14,16 @@ void paredDERCallejonNorte::Init()
 	AssetManager* assets = AssetManager::Instance();
 	DoorManager* dm = DoorManager::Instance();
 
+	if (silueta == nullptr) {
+		silueta = Create<Clickable>();
+		silueta->SetTexture(assets->GetTexture(Textures::BUFON));
+		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
+		silueta->AddClickDialogue(FileName::BUFON_1);
+	}
+
+	_valleInclan.SetTexture(assets->GetTexture(Textures::BUFON));
+	_valleInclan.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
+
 	m_font = assets->GetFont(Fonts::MAIN);
 
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
@@ -23,7 +33,14 @@ void paredDERCallejonNorte::Init()
 
 void paredDERCallejonNorte::OnEnter()
 {
-	
+	AssetManager* assets = AssetManager::Instance();
+
+	if (SceneManager::Instance()->onDayState()) {
+		silueta->SetActive(false);
+	}
+	else {
+		silueta->SetActive(true);
+	}
 }
 
 void paredDERCallejonNorte::Update(float dt)
