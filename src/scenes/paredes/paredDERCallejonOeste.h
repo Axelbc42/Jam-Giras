@@ -18,7 +18,8 @@ public:
     void OnExit() override; //Provisional de momento para cerrar los textos
 
 private:
-    Clickable* bufon = nullptr;
+    Clickable* silueta = nullptr;
     Font m_font{};
     GameObject _pared;
+    GameObject _bufon;
 };
