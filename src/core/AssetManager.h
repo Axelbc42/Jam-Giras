@@ -131,6 +131,13 @@ namespace FileName {
 	constexpr const char* VENTANA_6 = "Ventanas/VENTANA_6.txt";
 	constexpr const char* VENTANA_7 = "Ventanas/VENTANA_7.txt";
 
+	constexpr const char* BAR_1 = "Dialogos/BAR_1.txt";
+	constexpr const char* BAR_2 = "Dialogos/BAR_2.txt";
+	constexpr const char* BAR_3 = "Dialogos/BAR_3.txt";
+	constexpr const char* BAR_4 = "Dialogos/BAR_4.txt";
+	constexpr const char* BAR_5 = "Dialogos/BAR_5.txt";
+	constexpr const char* BAR_6 = "Dialogos/BAR_6.txt";
+
 	constexpr const char* MIRROR_DIALOGUE = "Dialogos/MIRROR_DIALOGUE.txt";
 	constexpr const char* MIRROR_LOCKED = "Dialogos/MIRROR_LOCKED.txt";
 	constexpr const char* RELOJ_1 = "Dialogos/RELOJ_1.txt";
