@@ -297,11 +297,9 @@ void DialogueManager::Close() {
 
 void DialogueManager::CloseAll() {
 	if (_active.empty()) return;
-	//Para que no muestre nada
-	_dialogues.at(_active)._next.clear();
-	_active.clear();
+	_lastActive = _active;  
+	_active.clear();      
 }
-
 void DialogueManager::Draw() {
 	if (_active.empty()) return;
 

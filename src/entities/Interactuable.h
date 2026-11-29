@@ -26,7 +26,7 @@ public:
 			});
 
 		SetOnUnhover([this, assetName]() {
-			DialogueManager::Instance()->Close();
+			DialogueManager::Instance()->CloseAll();
 			});
 	}
 
