@@ -47,8 +47,6 @@ void CallejonOeste::Draw()
 
     const Rectangle& r = m_plaza->GetRect();
     DrawTextEx(m_font, "PLAZA", Vector2{ r.x, r.y - 50 }, 50.0f, 2.0f, RAYWHITE);
-
-    DrawText("F1: panel de depuracion", 20, 20, 20, LIGHTGRAY);
 }
 
 void CallejonOeste::Release()

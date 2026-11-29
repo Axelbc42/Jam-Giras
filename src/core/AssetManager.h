@@ -6,6 +6,7 @@
 
 namespace Textures {
 	constexpr const char* BACKGROUND_PLAZA = "backgrounds/Plaza.png";
+	constexpr const char* BACKGROUND_BAR = "backgrounds/Bar.png";
 	constexpr const char* BACKGROUND_MENU = "backgrounds/MenuBG.png";
 	constexpr const char* WALL = "backgrounds/Pared.png";
 
