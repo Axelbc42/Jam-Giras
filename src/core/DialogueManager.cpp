@@ -159,6 +159,8 @@ void DialogueManager::LoadDialogue(const std::string fileName, Rectangle box, fl
 	}
 	else {
 		std::string titNoExt = fileName;
+		size_t pos = titNoExt.find('/'); //bueno con esto no tengo que redifinir el titulo en el load
+		titNoExt.erase(0, pos + 1);
 		info._title = titNoExt.erase(titNoExt.length() - 4);   
 	}
 
