@@ -20,14 +20,7 @@ void PlazaScene::Init()
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA));
 		m_plaza->SetRect(Rectangle{ 400.0f, 200.0f, 500.0f, 350.0f });
 
-		Key* k = dm->GetKey(0);
-		k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
-		k->SetRect(Rectangle{ 100.0f, 300.0f, 80.0f, 80.0f });
-		k->AddCallback([k]() {
-			k->ResetCallbacks();
-			Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
-			});
-		Adopt(k);
+		
 	}
 
 	_diary = Create<Clickable>();

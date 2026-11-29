@@ -28,8 +28,6 @@ void paredDERCallejonOeste::Init()
 		Adopt(d);
 	}
 
-
-
 	_bufon.SetTexture(assets->GetTexture(Textures::BUFON));
 	_bufon.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 

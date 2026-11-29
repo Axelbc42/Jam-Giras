@@ -18,8 +18,7 @@ public:
     void OnExit() override; //Provisional de momento para cerrar los textos
 
 private:
-    Clickable* valle = nullptr;
     Font m_font{};
-    GameObject _pared;
+    GameObject* _pared;
 
 };
