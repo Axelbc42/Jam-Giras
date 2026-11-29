@@ -180,7 +180,7 @@ void Game::initGame()
 	NavigationManager::Instance()->AddAdjacents("PauseMenu", { "", "", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Diary", { "", "", "", "" });
 
-	SceneManager::Instance()->StartScene("Bar");
+	SceneManager::Instance()->StartScene("Menu");
 }
 // ---------------------------------------------------------------
 // Bucle principal
@@ -208,7 +208,7 @@ void Game::update(float dt)
 	SceneManager::Instance()->Update(dt);
 	AudioManager::Instance()->Update(dt);
 
-	if (!SceneManager::Instance()->IsFading()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
 		NavigationManager::Instance()->Update(dt);
 		Inventory::Instance()->Update(dt);
 	}
