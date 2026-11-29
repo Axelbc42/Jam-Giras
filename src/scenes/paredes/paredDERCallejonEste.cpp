@@ -23,12 +23,12 @@ void paredDERCallejonEste::Init()
 
 	if (silueta == nullptr) {
 		silueta = Create<Clickable>();
-		silueta->SetTexture(assets->GetTexture(Textures::BUFON));
-		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
-		silueta->AddClickDialogue(FileName::BUFON_1);
+		silueta->SetTexture(assets->GetTexture(Textures::MIRGUIA_SILUETA));
+		silueta->FitInside(Rectangle{ 500.0f, 200.0f, 600.0f, 500.0f });
+		silueta->AddClickDialogue(FileName::MANUEL_MURGUIA_1);
 	}
 
-	_manuelMurguia.SetTexture(assets->GetTexture(Textures::BUFON));
+	_manuelMurguia.SetTexture(assets->GetTexture(Textures::MURGUIA));
 	_manuelMurguia.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 
 	m_font = assets->GetFont(Fonts::MAIN);
@@ -70,8 +70,7 @@ void paredDERCallejonEste::Draw()
 	Scene::Draw();
 
 	const std::string& act = DialogueManager::Instance()->GetActive();
-	if (act == FileName::BUFON_1 || act == FileName::BUFON_2 ||
-		act == FileName::BUFON_3 || act == FileName::BUFON_4) {
+	if (act == FileName::MANUEL_MURGUIA_1 || act == FileName::MANUEL_MURGUIA_2) {
 		_manuelMurguia.Draw();
 	}
 }
