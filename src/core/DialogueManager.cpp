@@ -67,9 +67,11 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_2, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_3, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_4, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_5, mainbox, 20.f, WHITE, GOLD, BLACK, mainFont, "Bufon", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_1, FileName::BUFON_2);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_2, FileName::BUFON_3);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_3, FileName::BUFON_4);
+	DialogueManager::Instance()->SetNext(FileName::BUFON_4, FileName::BUFON_5);
 
 	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::VALLE_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Valle-Inclan", BLACK);
@@ -88,6 +90,21 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
 	DialogueManager::Instance()->LoadDialogue(FileName::MANUEL_MURGUIA_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Manuel Murguia");
 	DialogueManager::Instance()->SetNext(FileName::MANUEL_MURGUIA_1, FileName::MANUEL_MURGUIA_2);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_1, introSmall, 22.f, cream, nightHead, night, mainFont, "¿?", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_2, introSmall, 22.f, cream, nightHead, night, mainFont, "¿?", gold);
+	DialogueManager::Instance()->SetNext(FileName::FINAL_1, FileName::FINAL_2);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_FINAL_1, mainbox, 22.f, cream, nightHead, night, mainFont, "Bufon", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_FINAL_2, mainbox, 22.f, cream, nightHead, night, mainFont, "Bufon", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_FINAL_3, mainbox, 22.f, cream, nightHead, night, mainFont, "Bufon", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_FINAL_4, mainbox, 22.f, cream, nightHead, night, mainFont, "Bufon", gold);
+	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_1, FileName::BUFON_FINAL_2);
+	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_2, FileName::BUFON_FINAL_3);
+	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_3, FileName::BUFON_FINAL_4);
+
+	DialogueManager::Instance()->SetNext(FileName::FINAL_2, FileName::BUFON_FINAL_1);
+
 
 	//VENTANAS
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
