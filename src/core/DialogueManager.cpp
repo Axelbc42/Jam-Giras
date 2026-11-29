@@ -76,7 +76,7 @@ void DialogueManager::Init() {
 	const Color cream = { 236, 228, 210, 255 };   // texto y borde
 	const Color gold = { 232, 190,  96, 255 };   // titulo
 
-	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, introBig, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_1, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
@@ -130,6 +130,12 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_1, FileName::BUFON_FINAL_2);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_2, FileName::BUFON_FINAL_3);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_3, FileName::BUFON_FINAL_4);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::ABSURDO_1, mainbox, 22.f, cream, nightHead, night, mainFont, "Absurdo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::ABSURDO_2, mainbox, 22.f, cream, nightHead, night, mainFont, "Absurdo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::ABSURDO_3, mainbox, 22.f, cream, nightHead, night, mainFont, "Absurdo", gold);
+	DialogueManager::Instance()->SetNext(FileName::ABSURDO_1, FileName::ABSURDO_2);
+	DialogueManager::Instance()->SetNext(FileName::ABSURDO_2, FileName::ABSURDO_3);
 
 	//VENTANAS
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");

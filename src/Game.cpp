@@ -33,6 +33,7 @@
 #include "scenes/paredes/paredIZCallejonEste.h"
 
 #include "scenes/paredes/HabitacionNoroeste.h"
+#include "scenes/paredes/HabitacionNorEste.h"
 
 
 
@@ -146,6 +147,7 @@ void Game::initGame()
 	SceneManager::Instance()->AddScene(new CallejonEste("CallejonEste"));
 	SceneManager::Instance()->AddScene(new paredDERCallejonEste("DERCallejonEste"));
 	SceneManager::Instance()->AddScene(new paredIZCallejonEste("IZCallejonEste"));
+	SceneManager::Instance()->AddScene(new HabitacionNorEste("HabitacionNoreste"));
 
 	SceneManager::Instance()->AddScene(new CallejonNorte("CallejonNorte"));
 	SceneManager::Instance()->AddScene(new paredDERCallejonNorte("DERCallejonNorte"));
@@ -169,6 +171,7 @@ void Game::initGame()
 	NavigationManager::Instance()->AddAdjacents("IZCallejonOeste", { "", "", "", "CallejonOeste" });
 	NavigationManager::Instance()->AddAdjacents("DERCallejonOeste", { "", "", "CallejonOeste", "" });
 	NavigationManager::Instance()->AddAdjacents("HabitacionNoroeste", { "", "DERCallejonOeste", "", "" });
+	NavigationManager::Instance()->AddAdjacents("HabitacionNoreste", { "", "IZCallejonEste", "", "" });
 	NavigationManager::Instance()->AddAdjacents("DERCallejonEste", { "", "", "CallejonEste", "" });
 	NavigationManager::Instance()->AddAdjacents("IZCallejonEste", { "", "", "", "CallejonEste" });
 	NavigationManager::Instance()->AddAdjacents("IZCallejonNorte", { "", "", "", "CallejonNorte" });
@@ -210,7 +213,7 @@ void Game::update(float dt)
 	SceneManager::Instance()->Update(dt);
 	AudioManager::Instance()->Update(dt);
 
-	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing() && !DialogueManager::Instance()->isActive()) {
 		NavigationManager::Instance()->Update(dt);
 		Inventory::Instance()->Update(dt);
 	}
@@ -235,7 +238,7 @@ void Game::draw() //Imp mantener este orden
 	BeginMode2D(Camera2D{ { 0, 0 },{ 0, 0 }, 0.f, m_renderScale });
 
 	SceneManager::Instance()->Draw();
-	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing() && !DialogueManager::Instance()->isActive()) {
 		NavigationManager::Instance()->Draw();
 	}
 	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" &&

@@ -149,6 +149,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\scenes\paredes\HabitacionNorEste.cpp" />
     <ClCompile Include="src\scenes\FinalScene.cpp" />
     <ClCompile Include="src\scenes\paredes\HabitacionNoroeste.cpp" />
     <ClCompile Include="src\scenes\paredes\paredDERCallejonEste.cpp" />
@@ -191,6 +192,7 @@
     <ClCompile Include="src\utilities\CursorState.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\scenes\paredes\HabitacionNorEste.h" />
     <ClInclude Include="src\scenes\FinalScene.h" />
     <ClInclude Include="src\scenes\paredes\HabitacionNoroeste.h" />
     <ClInclude Include="src\scenes\paredes\paredDERCallejonEste.h" />
