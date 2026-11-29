@@ -7,6 +7,7 @@
 #include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void paredIZCallejonEste::Init()
@@ -42,6 +43,9 @@ void paredIZCallejonEste::OnEnter()
 void paredIZCallejonEste::Update(float dt)
 {
 	Scene::Update(dt);
+	if (window->IsHovered()) {
+		DiaryManager::Instance()->SetActiveNode(CONTEXTO, true);
+	}
 }
 
 void paredIZCallejonEste::OnExit()

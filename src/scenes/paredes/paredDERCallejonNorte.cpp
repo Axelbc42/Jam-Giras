@@ -6,6 +6,7 @@
 #include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
+#include "../../core/DiaryManager.h"
 #include "imgui.h"
 
 void paredDERCallejonNorte::Init()
@@ -18,6 +19,11 @@ void paredDERCallejonNorte::Init()
 		silueta->SetTexture(assets->GetTexture(Textures::VALLE_SILUETA));
 		silueta->FitInside(Rectangle{ 300.0f, 200.0f, 600.0f, 500.0f });
 		silueta->AddClickDialogue(FileName::VALLE_1);
+		silueta->AddCallback([this]() {
+			DiaryManager::Instance()->SetActiveNode(LUCES_DE_BOHEMIA, true);
+			k->ResetCallbacks();
+			Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
+		});
 	}
 
 	_valleInclan.SetTexture(assets->GetTexture(Textures::VALLE));
@@ -44,11 +50,11 @@ void paredDERCallejonNorte::OnEnter()
 	AssetManager* assets = AssetManager::Instance();
 
 	if (SceneManager::Instance()->onDayState()) {
-		_valleInclan.SetActive(false);
+		silueta->SetActive(false);
 		k->SetActive(false);
 	}
 	else {
-		_valleInclan.SetActive(true);
+		silueta->SetActive(true);
 		k->SetActive(true);
 	}
 }
