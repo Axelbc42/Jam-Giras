@@ -2,6 +2,7 @@
 #include "../core/AssetManager.h"
 #include "../core/AudioManager.h"
 #include "../core/DialogueManager.h"
+#include "../core/SceneManager.h"
 #include "../utilities/GameConstants.h"
 
 #include "imgui.h"
@@ -9,9 +10,13 @@
 void CallejonEste::Init()
 {
 	Scene::Init();
+	AssetManager* assets = AssetManager::Instance();
 
-	m_hotspotTexture = AssetManager::Instance()->GetTexture(Textures::BACKGROUND_PLAZA);
-	m_font = AssetManager::Instance()->GetFont(Fonts::MAIN);
+	if (m_background == nullptr) {
+		m_background = Create<GameObject>();
+		m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_DIA));
+		m_background->SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
+	}
 
 	//DialogueManager::Instance()->OpenText(FileName::LOREMIPSUM); //Esto es lo que tiene que llamar al callback
 	//DialogueManager::Instance()->OpenText(FileName::TUTEJEMPLO); //Esto es lo que tiene que llamar al callback
@@ -24,6 +29,20 @@ void CallejonEste::Update(float dt)
 
 }
 
+void CallejonEste::OnEnter()
+{
+	AssetManager* assets = AssetManager::Instance();
+
+	AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::PLAZA_Y_CALLEJONES), 3.f);
+
+	if (SceneManager::Instance()->onDayState()) {
+		m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_DIA));
+	}
+	else {
+
+		m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_NOCHE));
+	}
+}
 void CallejonEste::Draw()
 {
 }

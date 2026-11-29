@@ -78,7 +78,8 @@ void paredDERCallejonEste::Draw()
 	Scene::Draw();
 
 	const std::string& act = DialogueManager::Instance()->GetActive();
-	if (act == FileName::MANUEL_MURGUIA_1 || act == FileName::MANUEL_MURGUIA_2) {
+	if (act == FileName::MANUEL_MURGUIA_1 || act == FileName::MANUEL_MURGUIA_2 ||
+		act == FileName::MANUEL_MURGUIA_3) {
 		_manuelMurguia.Draw();
 	}
 }

@@ -79,7 +79,6 @@ void paredDERCallejonOeste::Draw()
 		act == FileName::BUFON_5 ) {
 		_bufon.Draw();
 	}
-
 }
 
 void paredDERCallejonOeste::Release()
