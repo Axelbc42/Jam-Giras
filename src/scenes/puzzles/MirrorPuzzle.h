@@ -56,4 +56,6 @@ private:
     GameObject* selectedPieceHover;
     bool correct = false;
     bool finish = false;
+    Font _font{};
+    GameObject _pared{};
 };
