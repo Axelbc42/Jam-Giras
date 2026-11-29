@@ -47,3 +47,13 @@ bool DiaryManager::IsDiaryCompleted()
 	}
 	return true;
 }
+
+int DiaryManager::nActiveNodes()
+{
+	int n = 0;
+	for (bool b : _nodes) {
+		if (b) 
+			n++;
+	}
+	return n;
+}

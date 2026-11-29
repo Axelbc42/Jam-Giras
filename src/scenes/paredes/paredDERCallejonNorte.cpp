@@ -21,7 +21,6 @@ void paredDERCallejonNorte::Init()
 		silueta->AddClickDialogue(FileName::VALLE_1);
 		silueta->AddCallback([this]() {
 			DiaryManager::Instance()->SetActiveNode(LUCES_DE_BOHEMIA, true);
-			silueta->ResetCallbacks();
 		});
 	}
 
