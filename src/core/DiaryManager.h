@@ -13,6 +13,8 @@ public:
 
 	void SetActiveNode(int id, bool b);
 	bool IsDiaryCompleted();
+	int nActiveNodes();
+	int getNodes() { return _nodes.size(); }
 
 private:
 	DiaryManager() = default;

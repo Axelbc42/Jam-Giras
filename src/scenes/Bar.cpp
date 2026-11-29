@@ -93,7 +93,7 @@ void Bar::OnEnter() {
 		silueta->SetActive(true);
 	}
 	else {
-		silueta->SetActive(false);
+		silueta->SetActive(true);
 	}
 }
 

@@ -11,7 +11,9 @@ public:
     void Draw() override;
     void DrawDebugUI() override;
     void Release() override;
+    void OnEnter() override;
 
 private:
     Clickable _puertaBar;
+    GameObject* m_background;
 };

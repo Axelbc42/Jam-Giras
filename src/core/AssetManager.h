@@ -17,6 +17,8 @@ namespace Textures {
 	constexpr const char* BACKGROUND_LEFT_NOCHE = "backgrounds/Left_night_1k.png";
 	constexpr const char* BACKGROUND_RIGHT_DIA = "backgrounds/right_day_1k.png";
 	constexpr const char* BACKGROUND_RIGHT_NOCHE = "backgrounds/right_night_1k.png";
+	constexpr const char* BACKGROUND_BAR_DIA = "backgrounds/Bar_day.png";
+	constexpr const char* BACKGROUND_BAR_NOCHE = "backgrounds/Bar_night.png";
 	constexpr const char* WALL = "backgrounds/Brick_Wall.png";
 
 	constexpr const char* FINAL_1 = "backgrounds/final_1.png";

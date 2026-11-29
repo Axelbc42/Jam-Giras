@@ -25,6 +25,9 @@ void HabitacionNorEste::Init()
 		_mensaje->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
 		_mensaje->FitInside(Rectangle{ 375.f, 65.f, 500.0f, 350.0f });
 		_mensaje->AddClickDialogue(FileName::ABSURDO_1);
+		_mensaje->AddCallback([this]() {
+			DiaryManager::Instance()->SetActiveNode(ESPEJOS, true);
+		});
 	}
 }
 
