@@ -19,7 +19,6 @@ void paredDERCallejonNorte::Init()
 		mirror = Create<Clickable>();
 		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
 		mirror->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
-		mirror->AddCallback([this]() {SceneManager::Instance()->ChangeScene("MirrorPuzzle"); });
 	}
 
 	m_font = assets->GetFont(Fonts::MAIN);
@@ -27,12 +26,16 @@ void paredDERCallejonNorte::Init()
 
 void paredDERCallejonNorte::OnEnter()
 {
+	AssetManager* assets = AssetManager::Instance();
 
+	//Esto ahora mismo esta al revés para que se viera. En realidad que este entero por el día y roto de noche
 	if (SceneManager::Instance()->onDayState()) {
-		mirror->SetActive(true);
+		mirror->SetTexture(assets->GetTexture(Textures::BROKEN_MIRROR));
+		mirror->AddCallback([this]() {SceneManager::Instance()->ChangeScene("MirrorPuzzle"); });
 	}
 	else {
-		mirror->SetActive(true);
+		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
+		mirror->ResetCallbacks();
 	}
 }
 
