@@ -199,8 +199,10 @@ void Game::start()
 
 void Game::update(float dt)
 {
+#ifdef GAME_DEBUG
 	if (IsKeyPressed(KEY_F1))
 		m_debug = !m_debug;
+#endif
 	if (IsKeyPressed(KEY_F11) || (IsKeyDown(KEY_LEFT_ALT) && IsKeyPressed(KEY_ENTER)))
 		ToggleBorderlessWindowed();
 
@@ -211,7 +213,7 @@ void Game::update(float dt)
 	SceneManager::Instance()->Update(dt);
 	AudioManager::Instance()->Update(dt);
 
-	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing() && !DialogueManager::Instance()->isActive()) {
 		NavigationManager::Instance()->Update(dt);
 		Inventory::Instance()->Update(dt);
 	}
@@ -236,7 +238,7 @@ void Game::draw() //Imp mantener este orden
 	BeginMode2D(Camera2D{ { 0, 0 },{ 0, 0 }, 0.f, m_renderScale });
 
 	SceneManager::Instance()->Draw();
-	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing() && !DialogueManager::Instance()->isActive()) {
 		NavigationManager::Instance()->Draw();
 	}
 	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" &&
