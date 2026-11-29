@@ -2,6 +2,7 @@
 #include "../core/AssetManager.h"
 #include "../core/AudioManager.h"
 #include "../core/DialogueManager.h"
+#include "../core/SceneManager.h"
 #include "../utilities/GameConstants.h"
 #include "../entities/clickable.h"
 #include "imgui.h"
@@ -15,38 +16,37 @@ void CallejonOeste::Init()
 {
     AssetManager* assets = AssetManager::Instance();
 
-    if (m_plaza == nullptr)
-        m_plaza = Create<Clickable>();
+    if (m_background == nullptr) {
+        m_background = Create<GameObject>();
+        m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_DIA));
+        m_background->SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
+    }
 
-    clickSound = assets->GetSound(Sounds::CLICK);
     m_font = assets->GetFont(Fonts::MAIN);
-
-    m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_LEFT_DIA));
-    m_plaza->SetRect(Rectangle{ 400.0f, 200.0f, 500.0f, 350.0f });
-    m_plaza->SetTint(kTintNormal);
-
-    m_plaza->AddCallback([this]() {
-        AudioManager::Instance()->PlaySound(clickSound);
-        });
-
-    m_plaza->AddHoverDialogue(FileName::NPC_1);
-
-    Adopt(m_plaza);
 }
 
 void CallejonOeste::Update(float dt)
 {
     Scene::Update(dt);
-
-    m_plaza->SetTint(m_plaza->IsHovered() ? WHITE : kTintNormal);
 }
 
 void CallejonOeste::Draw()
 {
     Scene::Draw();
+}
 
-    const Rectangle& r = m_plaza->GetRect();
-    DrawTextEx(m_font, "PLAZA", Vector2{ r.x, r.y - 50 }, 50.0f, 2.0f, RAYWHITE);
+void CallejonOeste::OnEnter()
+{
+    AssetManager* assets = AssetManager::Instance();
+
+    AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::PLAZA_Y_CALLEJONES), 3.f);
+
+    if (SceneManager::Instance()->onDayState()) {
+        m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_DIA));
+    }
+    else {
+        m_background->SetTexture(assets->GetTexture(Textures::BACKGROUND_RIGHT_NOCHE));
+    }
 }
 
 void CallejonOeste::Release()
@@ -57,11 +57,4 @@ void CallejonOeste::DrawDebugUI()
 {
     ImGui::Separator();
     ImGui::Text("Plaza (clicable)");
-
-    Rectangle r = m_plaza->GetRect();
-    ImGui::DragFloat("x", &r.x, 1.0f);
-    ImGui::DragFloat("y", &r.y, 1.0f);
-    ImGui::DragFloat("ancho", &r.width, 1.0f, 10.0f, 1280.0f);
-    ImGui::DragFloat("alto", &r.height, 1.0f, 10.0f, 720.0f);
-    m_plaza->SetRect(r);
 }

@@ -10,7 +10,8 @@ public:
     void Draw() override;
     void DrawDebugUI() override;
     void Release() override;
+    void OnEnter() override;
 
 private:
-
+    GameObject* m_background;
 };

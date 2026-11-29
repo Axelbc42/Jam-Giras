@@ -22,7 +22,7 @@ void PlazaScene::Init()
 
 	_diary = Create<Clickable>();
 	_diary->SetTexture(AssetManager::Instance()->GetTexture(Textures::CLOSED_DIARY));
-	_diary->SetRect(Rectangle{ 1000.0f, 50, 100.0f, 50.0f });
+	_diary->SetRect(Rectangle{ 220.f, 500.f, 100.0f, 50.0f });
 
 	auto abrirDiario = []() {
 		if (SceneManager::Instance()->GetCurrenSceneName() != "Diary" && SceneManager::Instance()->GetCurrenSceneName() != "PauseMenu") {
@@ -40,6 +40,7 @@ void PlazaScene::Init()
 		_diary->ResetCallbacks();
 		_diary->AddCallback(abrirDiario);
 	});
+	_diary->SetActive(false);
 
 	Adopt(_diary);
 
@@ -67,14 +68,16 @@ void PlazaScene::OnEnter()
 	//Si ya se cogio previamente y es de noche sigue estando en el inventario, se puede mejorar la logica..
 	if (SceneManager::Instance()->onDayState()) {
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_DIA));
-		if (Inventory::Instance()->isItemAtInventory(_diary)) return;
+		if (Inventory::Instance()->isItemAtInventory(_diary)) 
+			return;
 
-		_diary->SetActive(true);
+		_diary->SetActive(false);
 	}
 	else {
-
-		if (Inventory::Instance()->isItemAtInventory(_diary)) return;
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_NOCHE));
+		if (Inventory::Instance()->isItemAtInventory(_diary))
+			return;
+
 		_diary->SetActive(false);
 	}
 }
@@ -96,12 +99,13 @@ void PlazaScene::Update(float dt)
 	{
 		introRunning = false;
 		SceneManager::Instance()->SetTutorialing(false);
+		_diary->SetActive(true);
 	}
 }
 
 void PlazaScene::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 

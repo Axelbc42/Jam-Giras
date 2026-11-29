@@ -33,7 +33,7 @@ void paredDERCallejonNorte::Init()
 	k = dm->GetKey(1);
 	k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
 	k->SetRect(Rectangle{ 500.0f, 400.0f, 80.0f, 80.0f });
-	k->SetCurrentScene(m_name);
+	k->SetCurrentScene("DERCallejonOeste");
 	k->AddCallback([this]() {
 		k->ResetCallbacks();
 		Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
@@ -42,7 +42,6 @@ void paredDERCallejonNorte::Init()
 
 	_pared.SetTexture(assets->GetTexture(Textures::WALL));
 	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
-	_pared.SetTint(DARKGRAY);
 }
 
 void paredDERCallejonNorte::OnEnter()
@@ -66,7 +65,7 @@ void paredDERCallejonNorte::Update(float dt)
 
 void paredDERCallejonNorte::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 
@@ -86,6 +85,10 @@ void paredDERCallejonNorte::Draw()
 		_valleInclan.Draw();
 	}
 	Scene::Draw();
+
+	if (!SceneManager::Instance()->onDayState()) {
+		DrawRectangle(0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight, { 0, 0, 0, 100 });
+	}
 }
 
 void paredDERCallejonNorte::Release()

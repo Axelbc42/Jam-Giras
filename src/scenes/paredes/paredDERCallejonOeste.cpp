@@ -39,7 +39,6 @@ void paredDERCallejonOeste::Init()
 	m_font = assets->GetFont(Fonts::MAIN);
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
 	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
-	_pared.SetTint(DARKGRAY);
 }
 
 void paredDERCallejonOeste::OnEnter()
@@ -59,7 +58,7 @@ void paredDERCallejonOeste::Update(float dt)
 
 void paredDERCallejonOeste::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 
@@ -79,6 +78,10 @@ void paredDERCallejonOeste::Draw()
 		act == FileName::BUFON_3 || act == FileName::BUFON_4 ||
 		act == FileName::BUFON_5 ) {
 		_bufon.Draw();
+	}
+
+	if (!SceneManager::Instance()->onDayState()) {
+		DrawRectangle(0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight, { 0, 0, 0, 100 });
 	}
 }
 

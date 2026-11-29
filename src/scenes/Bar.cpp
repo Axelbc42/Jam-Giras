@@ -75,6 +75,10 @@ void Bar::Init()
 		});
 	}
 
+	Clickable* c = Create<Clickable>();
+	c->SetRect(Rectangle{250, 50, 400, 200});
+	c->AddClickDialogue(FileName::BAR_1);
+
 	_estrella.SetTexture(assets->GetTexture(Textures::MAX));
 	_estrella.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 }
@@ -104,13 +108,14 @@ void Bar::Update(float dt)
 		if (SceneManager::Instance()->onDayState()) {
 			AudioManager::Instance()->PlaySound(AssetManager::Instance()->GetSound(Sounds::CLOCK_BELL));
 			SceneManager::Instance()->ChangeDay(SceneManager::ScheduleState::NIGHT);
+			DialogueManager::Instance()->OpenText(FileName::RELOJ_UNLOCKED);
 		}
 	}
 	//------
 }
 
 void Bar::OnExit() {
-
+	Scene::OnExit();
 }
 
 void Bar::Draw()

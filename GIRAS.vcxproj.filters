@@ -135,6 +135,9 @@
     <ClCompile Include="src\scenes\FinalScene.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
+    <ClCompile Include="src\scenes\paredes\HabitacionNorEste.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="lib\imgui\imconfig.h">
@@ -285,6 +288,9 @@
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="src\scenes\FinalScene.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\paredes\HabitacionNorEste.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
   </ItemGroup>

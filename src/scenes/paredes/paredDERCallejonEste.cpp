@@ -38,17 +38,11 @@ void paredDERCallejonEste::Init()
 	m_font = assets->GetFont(Fonts::MAIN);
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
 	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
-	_pared.SetTint(DARKGRAY);
 }
 
 void paredDERCallejonEste::OnEnter()
 {
-	if (SceneManager::Instance()->onDayState()) {
-		window->SetActive(true);
-	}
-	else {
-		window->SetActive(true);
-	}
+
 }
 
 void paredDERCallejonEste::Update(float dt)
@@ -57,12 +51,11 @@ void paredDERCallejonEste::Update(float dt)
 	if (window->IsHovered()) {
 		DiaryManager::Instance()->SetActiveNode(CONTEXTO, true);
 	}
-	
 }
 
 void paredDERCallejonEste::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 
@@ -81,6 +74,10 @@ void paredDERCallejonEste::Draw()
 	if (act == FileName::MANUEL_MURGUIA_1 || act == FileName::MANUEL_MURGUIA_2 ||
 		act == FileName::MANUEL_MURGUIA_3) {
 		_manuelMurguia.Draw();
+	}
+
+	if (!SceneManager::Instance()->onDayState()) {
+		DrawRectangle(0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight, { 0, 0, 0, 100 });
 	}
 }
 

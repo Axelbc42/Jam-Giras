@@ -47,7 +47,7 @@ void Creditos::OnEnter() {
 }
 
 void Creditos::OnExit() {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 	DialogueManager::Instance()->SetCloseOnClick(true);
 	_pendiente = false;
 }

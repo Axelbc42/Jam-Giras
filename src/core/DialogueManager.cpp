@@ -20,13 +20,13 @@ namespace {
 	// Cambia la puntuacion tipografica (UTF-8) por su equivalente ASCII
 	void NormalizeText(std::string& s)
 	{
-		ReplaceAll(s, "\xE2\x80\xA6", "...");   // …
-		ReplaceAll(s, "\xE2\x80\x93", "-");     // –
-		ReplaceAll(s, "\xE2\x80\x94", "-");     // —
-		ReplaceAll(s, "\xE2\x80\x98", "'");     // ‘
-		ReplaceAll(s, "\xE2\x80\x99", "'");     // ’
-		ReplaceAll(s, "\xE2\x80\x9C", "\"");    // “
-		ReplaceAll(s, "\xE2\x80\x9D", "\"");    // ”
+		ReplaceAll(s, "\xE2\x80\xA6", "...");   // ï¿½
+		ReplaceAll(s, "\xE2\x80\x93", "-");     // ï¿½
+		ReplaceAll(s, "\xE2\x80\x94", "-");     // ï¿½
+		ReplaceAll(s, "\xE2\x80\x98", "'");     // ï¿½
+		ReplaceAll(s, "\xE2\x80\x99", "'");     // ï¿½
+		ReplaceAll(s, "\xE2\x80\x9C", "\"");    // ï¿½
+		ReplaceAll(s, "\xE2\x80\x9D", "\"");    // ï¿½
 	}
 }
 
@@ -46,6 +46,7 @@ void DialogueManager::Init() {
 	const float infoBoxWidth = GameConstants::kScreenWidth / 4;
 	const float infoBoxHeight = 120.f;
 	const Rectangle inventoryInfoBox = createDialogueBox(infoBoxWidth, infoBoxHeight, 20.f, GameConstants::kScreenHeight / 6);
+	const Rectangle diaryInventoryInfoBox = createDialogueBox(infoBoxWidth, infoBoxHeight*1.2f, 20.f, GameConstants::kScreenHeight / 6);
 
 	const float diaryBoxWidth = GameConstants::kScreenWidth / 3.1;
 	const float diaryBoxHeight = GameConstants::kScreenHeight / 1.5f;
@@ -75,7 +76,7 @@ void DialogueManager::Init() {
 	const Color cream = { 236, 228, 210, 255 };   // texto y borde
 	const Color gold = { 232, 190,  96, 255 };   // titulo
 
-	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, introBig, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_1, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::DIALOGUE_BOX_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_1, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
 	DialogueManager::Instance()->LoadDialogue(FileName::INTRO_2, introSmall, 22.f, cream, nightHead, night, mainFont, "Prologo", gold);
@@ -118,8 +119,8 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->SetNext(FileName::MANUEL_MURGUIA_1, FileName::MANUEL_MURGUIA_2);
 	DialogueManager::Instance()->SetNext(FileName::MANUEL_MURGUIA_2, FileName::MANUEL_MURGUIA_3);
 
-	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_1, introSmall, 22.f, cream, nightHead, night, mainFont, "¿?", gold);
-	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_2, introSmall, 22.f, cream, nightHead, night, mainFont, "¿?", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_1, introSmall, 22.f, cream, nightHead, night, mainFont, "ï¿½?", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::FINAL_2, introSmall, 22.f, cream, nightHead, night, mainFont, "ï¿½?", gold);
 	DialogueManager::Instance()->SetNext(FileName::FINAL_1, FileName::FINAL_2);
 
 	DialogueManager::Instance()->LoadDialogue(FileName::BUFON_FINAL_1, mainbox, 22.f, cream, nightHead, night, mainFont, "Bufon", gold);
@@ -130,11 +131,30 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_2, FileName::BUFON_FINAL_3);
 	DialogueManager::Instance()->SetNext(FileName::BUFON_FINAL_3, FileName::BUFON_FINAL_4);
 
+	//BAR
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_1, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_2, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_3, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_4, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_5, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::BAR_6, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Hombre", BLACK);
+	DialogueManager::Instance()->SetNext(FileName::BAR_1, FileName::BAR_2);
+	DialogueManager::Instance()->SetNext(FileName::BAR_2, FileName::BAR_3);
+	DialogueManager::Instance()->SetNext(FileName::BAR_3, FileName::BAR_4);
+	DialogueManager::Instance()->SetNext(FileName::BAR_4, FileName::BAR_5);
+	DialogueManager::Instance()->SetNext(FileName::BAR_5, FileName::BAR_6);
+
+	DialogueManager::Instance()->LoadDialogue(FileName::ABSURDO_1, mainbox, 22.f, cream, nightHead, night, mainFont, "Absurdo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::ABSURDO_2, mainbox, 22.f, cream, nightHead, night, mainFont, "Absurdo", gold);
+	DialogueManager::Instance()->LoadDialogue(FileName::ABSURDO_3, mainbox, 22.f, cream, nightHead, night, mainFont, "Absurdo", gold);
+	DialogueManager::Instance()->SetNext(FileName::ABSURDO_1, FileName::ABSURDO_2);
+	DialogueManager::Instance()->SetNext(FileName::ABSURDO_2, FileName::ABSURDO_3);
 	//VENTANAS
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_2_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_2_2, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Mujer");
+	DialogueManager::Instance()->SetNext(FileName::VENTANA_1, FileName::VENTANA_2_1);
 	DialogueManager::Instance()->SetNext(FileName::VENTANA_2_1, FileName::VENTANA_2_2);
 
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_3_1, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Mujer");
@@ -142,21 +162,28 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->SetNext(FileName::VENTANA_3_1, FileName::VENTANA_3_2);
 
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_4, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
+
+	DialogueManager::Instance()->SetNext(FileName::VENTANA_3_2, FileName::VENTANA_4);
+	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_7, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Mujer");
+	DialogueManager::Instance()->SetNext(FileName::VENTANA_4, FileName::VENTANA_7);
+
+
+
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_5, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_6, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
-	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_7, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
-
 	DialogueManager::Instance()->LoadDialogue(FileName::MIRROR_DIALOGUE, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Espejo", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::MIRROR_LOCKED, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Espejo", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_1, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
 	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_2, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::RELOJ_1, FileName::RELOJ_2);
+	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_UNLOCKED, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
+
 
 	DialogueManager::Instance()->LoadDialogue(FileName::LOCKED_DOOR, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "DOOR", BLACK);
 
 	//Pop-ups Inventario
-	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
-	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, diaryInventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
+	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, diaryInventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "DIARY");
 
 	//Pop-ups Diario
 	DialogueManager::Instance()->LoadDialogue(FileName::LUCES_DE_BOHEMIA_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "LUCES DE BOHEMIA");
@@ -323,7 +350,7 @@ void DialogueManager::LoadDialogue(const std::string fileName, Rectangle box, fl
 		thumbHeight = info._viewport.height * (info._viewport.height / info._textHeight);
 	}
 
-	thumbHeight = fmaxf(20.f, thumbHeight); // Evitar que sea demasiado pequeño
+	thumbHeight = fmaxf(20.f, thumbHeight); // Evitar que sea demasiado pequeï¿½o
 
 	info._scrollBar = {
 		box.x + box.width - 8.f,

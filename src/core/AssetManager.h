@@ -19,6 +19,11 @@ namespace Textures {
 	constexpr const char* BACKGROUND_RIGHT_NOCHE = "backgrounds/right_night_1k.png";
 	constexpr const char* WALL = "backgrounds/Brick_Wall.png";
 
+	constexpr const char* FINAL_1 = "backgrounds/final_1.png";
+	constexpr const char* FINAL_2 = "backgrounds/final_2.png";
+	constexpr const char* FINAL_3 = "backgrounds/final_3.png";
+	constexpr const char* FINAL_4 = "backgrounds/final_4.png";
+
 	constexpr const char* ITEM_KEY_1 = "objects/key1_small.png";
 	constexpr const char* ITEM_KEY_2 = "objects/key2_small.png";
 	constexpr const char* CLOSED_DOOR = "objects/closedDoor.png";
@@ -126,11 +131,23 @@ namespace FileName {
 	constexpr const char* VENTANA_6 = "Ventanas/VENTANA_6.txt";
 	constexpr const char* VENTANA_7 = "Ventanas/VENTANA_7.txt";
 
+	constexpr const char* BAR_1 = "Dialogos/BAR_1.txt";
+	constexpr const char* BAR_2 = "Dialogos/BAR_2.txt";
+	constexpr const char* BAR_3 = "Dialogos/BAR_3.txt";
+	constexpr const char* BAR_4 = "Dialogos/BAR_4.txt";
+	constexpr const char* BAR_5 = "Dialogos/BAR_5.txt";
+	constexpr const char* BAR_6 = "Dialogos/BAR_6.txt";
+
 	constexpr const char* MIRROR_DIALOGUE = "Dialogos/MIRROR_DIALOGUE.txt";
 	constexpr const char* MIRROR_LOCKED = "Dialogos/MIRROR_LOCKED.txt";
 	constexpr const char* RELOJ_1 = "Dialogos/RELOJ_1.txt";
 	constexpr const char* RELOJ_2 = "Dialogos/RELOJ_2.txt";
+	constexpr const char* RELOJ_UNLOCKED = "Dialogos/RELOJ_UNLOCKED.txt";
 	constexpr const char* LOCKED_DOOR = "Dialogos/LOCKED_DOOR.txt";
+
+	constexpr const char* ABSURDO_1 = "Dialogos/ABSURDO_1.txt";
+	constexpr const char* ABSURDO_2 = "Dialogos/ABSURDO_2.txt";
+	constexpr const char* ABSURDO_3 = "Dialogos/ABSURDO_3.txt";
 
 	//Diálogos
 	constexpr const char* NPC_1 = "NPC_1.txt";
