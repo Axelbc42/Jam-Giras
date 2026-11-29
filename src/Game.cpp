@@ -183,7 +183,7 @@ void Game::initGame()
 	NavigationManager::Instance()->AddAdjacents("PauseMenu", { "", "", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Diary", { "", "", "", "" });
 
-	SceneManager::Instance()->StartScene("Menu");
+	SceneManager::Instance()->StartScene("MirrorPuzzle");
 }
 // ---------------------------------------------------------------
 // Bucle principal

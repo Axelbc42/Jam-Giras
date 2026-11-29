@@ -233,12 +233,12 @@ void MirrorPuzzle::Draw()
 
     selectedPieceHover->Draw();
 
-    DrawText(
+    DrawTextEx(AssetManager::Instance()->GetFont(Fonts::MAIN),
         selectionMode ? "Modo: seleccion (T: cambiar)" : "Modo: intercambio (T: cambiar)",
-        20, 60, 24, RAYWHITE
-    );
+        { 20, 150 }, 24.0f, 1.0f, RAYWHITE );
 
-    DrawText("WASD: mover", 20, 90, 20, LIGHTGRAY);
+    DrawTextEx(AssetManager::Instance()->GetFont(Fonts::MAIN), "WASD: mover",
+        { 20, 175 }, 20.0f, 1.0f, LIGHTGRAY);
 }
 void MirrorPuzzle::Release()
 {
