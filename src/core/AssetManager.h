@@ -133,6 +133,10 @@ namespace FileName {
 	constexpr const char* RELOJ_UNLOCKED = "Dialogos/RELOJ_UNLOCKED.txt";
 	constexpr const char* LOCKED_DOOR = "Dialogos/LOCKED_DOOR.txt";
 
+	constexpr const char* ABSURDO_1 = "Dialogos/ABSURDO_1.txt";
+	constexpr const char* ABSURDO_2 = "Dialogos/ABSURDO_2.txt";
+	constexpr const char* ABSURDO_3 = "Dialogos/ABSURDO_3.txt";
+
 	//Diálogos
 	constexpr const char* NPC_1 = "NPC_1.txt";
 
