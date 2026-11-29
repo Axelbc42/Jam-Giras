@@ -57,7 +57,7 @@ void paredIZCallejonEste::Update(float dt)
 
 void paredIZCallejonEste::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 

@@ -33,7 +33,7 @@ void paredDERCallejonNorte::Init()
 	k = dm->GetKey(1);
 	k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
 	k->SetRect(Rectangle{ 500.0f, 400.0f, 80.0f, 80.0f });
-	k->SetCurrentScene(m_name);
+	k->SetCurrentScene("DERCallejonOeste");
 	k->AddCallback([this]() {
 		k->ResetCallbacks();
 		Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
@@ -65,7 +65,7 @@ void paredDERCallejonNorte::Update(float dt)
 
 void paredDERCallejonNorte::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 

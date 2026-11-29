@@ -74,7 +74,7 @@ void FinalScene::Update(float dt)
 
 void FinalScene::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	_onCinematic = true;
 	_elapsedT = 0.f;

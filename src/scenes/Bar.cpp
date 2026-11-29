@@ -115,7 +115,7 @@ void Bar::Update(float dt)
 }
 
 void Bar::OnExit() {
-
+	Scene::OnExit();
 }
 
 void Bar::Draw()

@@ -202,7 +202,7 @@ void MirrorPuzzle::Update(float dt)
 
 void MirrorPuzzle::OnExit()
 {
-
+    Scene::OnExit();
 }
 
 

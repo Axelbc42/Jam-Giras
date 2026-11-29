@@ -33,6 +33,7 @@
 #include "scenes/paredes/paredIZCallejonEste.h"
 
 #include "scenes/paredes/HabitacionNoroeste.h"
+#include "scenes/paredes/HabitacionNorEste.h"
 
 
 
@@ -146,6 +147,7 @@ void Game::initGame()
 	SceneManager::Instance()->AddScene(new CallejonEste("CallejonEste"));
 	SceneManager::Instance()->AddScene(new paredDERCallejonEste("DERCallejonEste"));
 	SceneManager::Instance()->AddScene(new paredIZCallejonEste("IZCallejonEste"));
+	SceneManager::Instance()->AddScene(new HabitacionNorEste("HabitacionNoreste"));
 
 	SceneManager::Instance()->AddScene(new CallejonNorte("CallejonNorte"));
 	SceneManager::Instance()->AddScene(new paredDERCallejonNorte("DERCallejonNorte"));
@@ -169,6 +171,7 @@ void Game::initGame()
 	NavigationManager::Instance()->AddAdjacents("IZCallejonOeste", { "", "", "", "CallejonOeste" });
 	NavigationManager::Instance()->AddAdjacents("DERCallejonOeste", { "", "", "CallejonOeste", "" });
 	NavigationManager::Instance()->AddAdjacents("HabitacionNoroeste", { "", "DERCallejonOeste", "", "" });
+	NavigationManager::Instance()->AddAdjacents("HabitacionNoreste", { "", "IZCallejonEste", "", "" });
 	NavigationManager::Instance()->AddAdjacents("DERCallejonEste", { "", "", "CallejonEste", "" });
 	NavigationManager::Instance()->AddAdjacents("IZCallejonEste", { "", "", "", "CallejonEste" });
 	NavigationManager::Instance()->AddAdjacents("IZCallejonNorte", { "", "", "", "CallejonNorte" });
