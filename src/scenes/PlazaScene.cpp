@@ -22,7 +22,7 @@ void PlazaScene::Init()
 
 	_diary = Create<Clickable>();
 	_diary->SetTexture(AssetManager::Instance()->GetTexture(Textures::CLOSED_DIARY));
-	_diary->SetRect(Rectangle{ 1000.0f, 50, 100.0f, 50.0f });
+	_diary->SetRect(Rectangle{ 220.f, 500.f, 100.0f, 50.0f });
 
 	auto abrirDiario = []() {
 		if (SceneManager::Instance()->GetCurrenSceneName() != "Diary" && SceneManager::Instance()->GetCurrenSceneName() != "PauseMenu") {

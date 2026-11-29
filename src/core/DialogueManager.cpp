@@ -46,6 +46,7 @@ void DialogueManager::Init() {
 	const float infoBoxWidth = GameConstants::kScreenWidth / 4;
 	const float infoBoxHeight = 120.f;
 	const Rectangle inventoryInfoBox = createDialogueBox(infoBoxWidth, infoBoxHeight, 20.f, GameConstants::kScreenHeight / 6);
+	const Rectangle diaryInventoryInfoBox = createDialogueBox(infoBoxWidth, infoBoxHeight*1.2f, 20.f, GameConstants::kScreenHeight / 6);
 
 	const float diaryBoxWidth = GameConstants::kScreenWidth / 3.1;
 	const float diaryBoxHeight = GameConstants::kScreenHeight / 1.5f;
@@ -157,8 +158,8 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::LOCKED_DOOR, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "DOOR", BLACK);
 
 	//Pop-ups Inventario
-	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
-	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, diaryInventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
+	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, diaryInventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "DIARY");
 
 	//Pop-ups Diario
 	DialogueManager::Instance()->LoadDialogue(FileName::LUCES_DE_BOHEMIA_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "LUCES DE BOHEMIA");
