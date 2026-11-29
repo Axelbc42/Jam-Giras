@@ -32,6 +32,10 @@ public:
 		AddCallback([this, assetName]() {
 			DialogueManager::Instance()->OpenText(assetName);
 			});
+
+		SetOnUnhover([this, assetName]() {
+			DialogueManager::Instance()->CloseAll();
+			});
 	}
 
 	virtual void OnClick(){

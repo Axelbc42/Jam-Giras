@@ -19,7 +19,6 @@ public:
     void OnExit() override; 
 
 private:
-    Clickable* mirror = nullptr;
     Font m_font{};
 
     GameObject _pared;

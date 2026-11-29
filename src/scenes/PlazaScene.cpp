@@ -20,12 +20,6 @@ void PlazaScene::Init()
 		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA));
 		m_plaza->SetRect(Rectangle{ 400.0f, 200.0f, 500.0f, 350.0f });
 
-		Door* d = dm->GetDoor(1);
-		d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));
-		d->SetOpenTex(assets->GetTexture(Textures::OPENED_DOOR));
-		d->SetRect(Rectangle{ 590.0f, 270.0f, 120.0f, 180.0f });
-		Adopt(d);
-
 		Key* k = dm->GetKey(0);
 		k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
 		k->SetRect(Rectangle{ 100.0f, 300.0f, 80.0f, 80.0f });

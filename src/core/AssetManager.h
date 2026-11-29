@@ -98,6 +98,7 @@ namespace FileName {
 	constexpr const char* MIRROR_DIALOGUE = "Dialogos/MIRROR_DIALOGUE.txt";
 	constexpr const char* RELOJ_1 = "Dialogos/RELOJ_1.txt";
 	constexpr const char* RELOJ_2 = "Dialogos/RELOJ_2.txt";
+	constexpr const char* LOCKED_DOOR = "Dialogos/LOCKED_DOOR.txt";
 
 	//Diálogos
 	constexpr const char* NPC_1 = "NPC_1.txt";

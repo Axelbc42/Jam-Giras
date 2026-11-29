@@ -14,13 +14,6 @@ void paredDERCallejonNorte::Init()
 	AssetManager* assets = AssetManager::Instance();
 	DoorManager* dm = DoorManager::Instance();
 
-	if (mirror == nullptr)
-	{
-		mirror = Create<Clickable>();
-		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
-		mirror->FitInside(Rectangle{ 400, 200.0f, 500.0f, 350.0f });
-	}
-
 	m_font = assets->GetFont(Fonts::MAIN);
 
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
@@ -30,18 +23,7 @@ void paredDERCallejonNorte::Init()
 
 void paredDERCallejonNorte::OnEnter()
 {
-	AssetManager* assets = AssetManager::Instance();
-
-	if (SceneManager::Instance()->onDayState()) {
-		mirror->ResetCallbacks();
-		mirror->SetTexture(assets->GetTexture(Textures::COMPLETE_MIRROR));
-		mirror->AddClickDialogue(FileName::MIRROR_DIALOGUE);
-	}
-	else {
-		mirror->ResetCallbacks();
-		mirror->SetTexture(assets->GetTexture(Textures::BROKEN_MIRROR));
-		mirror->AddCallback([this]() {SceneManager::Instance()->ChangeScene("MirrorPuzzle"); });
-	}
+	
 }
 
 void paredDERCallejonNorte::Update(float dt)
@@ -76,11 +58,4 @@ void paredDERCallejonNorte::DrawDebugUI()
 {
 	ImGui::Separator();
 	ImGui::Text("Plaza");
-
-	Rectangle r = mirror->GetRect();
-	ImGui::DragFloat("x", &r.x, 1.0f);
-	ImGui::DragFloat("y", &r.y, 1.0f);
-	ImGui::DragFloat("ancho", &r.width, 1.0f, 10.0f, 1280.0f);
-	ImGui::DragFloat("alto", &r.height, 1.0f, 10.0f, 720.0f);
-	mirror->SetRect(r);
 }

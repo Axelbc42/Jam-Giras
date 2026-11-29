@@ -19,7 +19,16 @@ void paredDERCallejonOeste::Init()
 		silueta->SetTexture(assets->GetTexture(Textures::BUFON));
 		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
 		silueta->AddClickDialogue(FileName::BUFON_1);
+
+		Door* d = dm->GetDoor(1);
+		d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));
+		d->SetOpenTex(assets->GetTexture(Textures::OPENED_DOOR));
+		d->SetScene("HabitacionNoroeste");
+		d->SetRect(Rectangle{ 200.0f, 270.0f, 120.0f, 180.0f });
+		Adopt(d);
 	}
+
+
 
 	_bufon.SetTexture(assets->GetTexture(Textures::BUFON));
 	_bufon.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });

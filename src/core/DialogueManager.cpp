@@ -105,6 +105,8 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_2, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
 	DialogueManager::Instance()->SetNext(FileName::RELOJ_1, FileName::RELOJ_2);
 
+	DialogueManager::Instance()->LoadDialogue(FileName::LOCKED_DOOR, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "DOOR", BLACK);
+
 	//Pop-ups Inventario
 	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
 	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont);
