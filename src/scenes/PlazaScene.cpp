@@ -14,11 +14,10 @@ void PlazaScene::Init()
 	AssetManager* assets = AssetManager::Instance();
 	DoorManager* dm = DoorManager::Instance();
 
-	if (m_plaza == nullptr)
-	{
+	if (m_plaza == nullptr){
 		m_plaza = Create<GameObject>();
-		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA));
-		m_plaza->SetRect(Rectangle{ 400.0f, 200.0f, 500.0f, 350.0f });
+		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_DIA));
+		m_plaza->SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
 	}
 
 	_diary = Create<Clickable>();
@@ -56,6 +55,7 @@ void PlazaScene::Init()
 
 void PlazaScene::OnEnter()
 {
+	AssetManager* assets = AssetManager::Instance();
 
 	AudioManager::Instance()->CrossfadeTo(AssetManager::Instance()->GetMusic(Musics::PLAZA_Y_CALLEJONES), 3.f);
 
@@ -66,7 +66,7 @@ void PlazaScene::OnEnter()
 	//Esto es solo un ejemeplo, en donde el diario solo esta por el dia.
 	//Si ya se cogio previamente y es de noche sigue estando en el inventario, se puede mejorar la logica..
 	if (SceneManager::Instance()->onDayState()) {
-
+		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_DIA));
 		if (Inventory::Instance()->isItemAtInventory(_diary)) return;
 
 		_diary->SetActive(true);
@@ -74,7 +74,7 @@ void PlazaScene::OnEnter()
 	else {
 
 		if (Inventory::Instance()->isItemAtInventory(_diary)) return;
-
+		m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA_NOCHE));
 		_diary->SetActive(false);
 	}
 }
@@ -117,8 +117,6 @@ void PlazaScene::Draw()
 
 	const Rectangle& r = m_plaza->GetRect();
 	DrawTextEx(m_font, "PLAZA", Vector2{ r.x, r.y - 50 }, 50.0f, 2.0f, RAYWHITE);
-
-	DrawText("F1: panel de depuracion", 20, 20, 20, LIGHTGRAY);
 
 }
 

@@ -21,8 +21,7 @@ void paredDERCallejonNorte::Init()
 		silueta->AddClickDialogue(FileName::VALLE_1);
 		silueta->AddCallback([this]() {
 			DiaryManager::Instance()->SetActiveNode(LUCES_DE_BOHEMIA, true);
-			k->ResetCallbacks();
-			Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
+			silueta->ResetCallbacks();
 		});
 	}
 
@@ -34,6 +33,7 @@ void paredDERCallejonNorte::Init()
 	k = dm->GetKey(1);
 	k->SetTexture(assets->GetTexture(Textures::ITEM_KEY_1));
 	k->SetRect(Rectangle{ 500.0f, 400.0f, 80.0f, 80.0f });
+	k->SetCurrentScene(m_name);
 	k->AddCallback([this]() {
 		k->ResetCallbacks();
 		Inventory::Instance()->AddObject(k, FileName::KEY_INFO);
@@ -81,7 +81,8 @@ void paredDERCallejonNorte::Draw()
 	_pared.Draw();
 	const std::string& act = DialogueManager::Instance()->GetActive();
 	if (act == FileName::VALLE_1 || act == FileName::VALLE_2 ||
-		act == FileName::VALLE_3 || act == FileName::VALLE_4) {
+		act == FileName::VALLE_3 || act == FileName::VALLE_4 ||
+		act == FileName::VALLE_5 ) {
 		_valleInclan.Draw();
 	}
 	Scene::Draw();

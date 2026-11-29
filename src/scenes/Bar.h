@@ -22,5 +22,6 @@ private:
 
 	Clickable* silueta = nullptr;
 	GameObject _estrella;
-
+	Texture2D _background{};
+	Rectangle _backgroundHS{};
 };

@@ -27,6 +27,7 @@ void paredDERCallejonOeste::Init()
 		Door* d = dm->GetDoor(1);
 		d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));
 		d->SetOpenTex(assets->GetTexture(Textures::OPENED_DOOR));
+		d->SetCurrentScene(m_name);
 		d->SetScene("HabitacionNoroeste");
 		d->SetRect(Rectangle{ 200.0f, 170.0f, 250.0f, 450.0f });
 		Adopt(d);
@@ -79,7 +80,6 @@ void paredDERCallejonOeste::Draw()
 		act == FileName::BUFON_5 ) {
 		_bufon.Draw();
 	}
-
 }
 
 void paredDERCallejonOeste::Release()

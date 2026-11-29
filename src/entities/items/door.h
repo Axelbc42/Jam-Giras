@@ -14,6 +14,7 @@ public:
 	}
 
 	void SetScene(std::string scene) { _scene = scene; }
+	void SetCurrentScene(std::string scene) { currentScene = scene; }
 
 	void SetOpenTex(Texture t){
 		openTex = t;
@@ -31,7 +32,10 @@ public:
 		SetTexture(openTex);
 	}
 
+	std::string GetScene() { return currentScene; }
+
 private:
 	Texture openTex{};
 	std::string _scene;
+	std::string currentScene;
 };

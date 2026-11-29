@@ -7,7 +7,7 @@
 #include "../entities/Button.h"
 
 
-static const std::string paginas[4] = { FileName::CRED_ARTE, FileName::CRED_PROG, FileName::CRED_DOMINIO, FileName::CRED_ASSETS };
+static const std::string paginas[3] = { FileName::CRED_EQUIPO, FileName::CRED_DOMINIO, FileName::CRED_ASSETS };
 
 void Creditos::Init() {
 	_clickSound = AssetManager::Instance()->GetSound(Sounds::CLICK);

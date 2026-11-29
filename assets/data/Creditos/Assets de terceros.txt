@@ -1,5 +1,8 @@
--Fuente de texto: Abbasy Calligraphy - Debut Studio
------
--Todos los sonidos y musiquita:....
--Arte que no sea nuestro:...
--Ns si algo extra de algo?:….
+||--Fuentes y Topografía--||
+
+* Abbasy Calligraphy - Debut Studio
+
+||--Sonidos--||
+
+* Button Hover - lionnub (Freesound.org)
+* Click - Kenney.nl

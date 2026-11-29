@@ -47,6 +47,7 @@ protected:
 		if (go != nullptr)
 			Register(go);
 	}
+	std::string m_name;
 
 private:
 	void Register(GameObject* go)
@@ -55,8 +56,6 @@ private:
 		else if (Clickable* c = dynamic_cast<Clickable*>(go)) m_clickables.push_back(c);
 		else                                                  m_gameObjects.push_back(go);
 	}
-
-	std::string m_name;
 
 	std::vector<std::unique_ptr<GameObject>> m_owned;
 

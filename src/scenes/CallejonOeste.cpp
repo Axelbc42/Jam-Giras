@@ -21,7 +21,7 @@ void CallejonOeste::Init()
     clickSound = assets->GetSound(Sounds::CLICK);
     m_font = assets->GetFont(Fonts::MAIN);
 
-    m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_PLAZA));
+    m_plaza->SetTexture(assets->GetTexture(Textures::BACKGROUND_LEFT_DIA));
     m_plaza->SetRect(Rectangle{ 400.0f, 200.0f, 500.0f, 350.0f });
     m_plaza->SetTint(kTintNormal);
 
@@ -47,8 +47,6 @@ void CallejonOeste::Draw()
 
     const Rectangle& r = m_plaza->GetRect();
     DrawTextEx(m_font, "PLAZA", Vector2{ r.x, r.y - 50 }, 50.0f, 2.0f, RAYWHITE);
-
-    DrawText("F1: panel de depuracion", 20, 20, 20, LIGHTGRAY);
 }
 
 void CallejonOeste::Release()

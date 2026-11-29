@@ -11,6 +11,8 @@ void Bar::Init()
 	_handsTickSFX = AssetManager::Instance()->GetSound(Sounds::CLICK);
 	//---Texturas
 	Texture2D btnTex = AssetManager::Instance()->GetTexture(Textures::BUTON1);
+	_backgroundHS = { 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight };
+	_background = AssetManager::Instance()->GetTexture(Textures::BACKGROUND_BAR);
 	//---Fuentes
 	Font font = AssetManager::Instance()->GetFont(Fonts::MAIN); //Simplemente para poder definir los hovers en las constructoras de los botones
 
@@ -19,47 +21,47 @@ void Bar::Init()
 	_smallHand = Create<GameObject>();
 
 	// creado en el centro y ya cuando este la escena dibujada con el reloj se traslada y escala al lugar
-	const float centerY = GameConstants::kScreenHeight / 2.f;
-	const float centerX = GameConstants::kScreenWidth / 2.f;
+	const float posY = 240.f;
+	const float posX = GameConstants::kScreenWidth - 310.f;
 
 	auto* asset = AssetManager::Instance();
-	const float wClock = 140.f;
-	const float hClock = 140.f;
-	const float wBigHand = 10.f;
-	const float hBigHand = 45.f;
-	const float wSMHand = 7.f;
-	const float hSMHand = 20.f;
+	const float wClock = 220.f;
+	const float hClock = 220.f;
+	const float wBigHand = 13.f;
+	const float hBigHand = 70.f;
+	const float wSMHand = 11.f;
+	const float hSMHand = 42.f;
 
-	_clock->Configure(asset->GetTexture(Textures::CLOCK), centerX - (wClock / 2.f), centerY - (hClock / 2.f), wClock, hClock);
+	_clock->Configure(asset->GetTexture(Textures::CLOCK), posX - (wClock / 2.f), posY - (hClock / 2.f), wClock, hClock);
 	_clock->AddClickDialogue(FileName::RELOJ_1);
-	_bigHand->Configure(asset->GetTexture(Textures::HAND), centerX - (wBigHand / 2.f), centerY - (hBigHand / 2.f), wBigHand, hBigHand, wBigHand / 2.f, hBigHand); //tiene rotacion
-	_smallHand->Configure(asset->GetTexture(Textures::HAND), centerX - (wSMHand / 2.f), centerY - (hSMHand / 2.f), wSMHand, hSMHand, wSMHand / 2.f, hSMHand);
+	_bigHand->Configure(asset->GetTexture(Textures::HAND), posX - (wBigHand / 2.f), posY - (hBigHand / 2.f), wBigHand, hBigHand, wBigHand / 2.f, hBigHand); //tiene rotacion
+	_smallHand->Configure(asset->GetTexture(Textures::HAND), posX - (wSMHand / 2.f), posY - (hSMHand / 2.f), wSMHand, hSMHand, wSMHand / 2.f, hSMHand);
 	//Botones por arriba
-	const float bottomClockBigHandOffset = centerY + (hClock / 2.f) + 15.f; //con un poco de offset
+	const float bottomClockBigHandOffset = posY + (hClock / 2.f) + 35.f; //con un poco de offset
 	const float bigBtnWidth = 45.f;
 	const float bigBtnHeight = 25.f;
 	//---Botones manecilla grande
-	Create<Button>("-", Rectangle{ centerX - bigBtnWidth, bottomClockBigHandOffset, bigBtnWidth, bigBtnHeight }, [this] {
+	Create<Button>("-", Rectangle{ posX - bigBtnWidth, bottomClockBigHandOffset, bigBtnWidth, bigBtnHeight }, [this] {
 		AudioManager::Instance()->PlaySound(_handsTickSFX);
 		_bigHand->SetRotationOverload(-30.f);
-		}, btnTex, BLACK, font, ORANGE);
-	Create<Button>("+", Rectangle{ centerX, bottomClockBigHandOffset, bigBtnWidth, bigBtnHeight }, [this] {
+		}, btnTex, BLACK, font, WHITE);
+	Create<Button>("+", Rectangle{ posX, bottomClockBigHandOffset, bigBtnWidth, bigBtnHeight }, [this] {
 		AudioManager::Instance()->PlaySound(_handsTickSFX);
 		_bigHand->SetRotationOverload(30.f);
-		}, btnTex, BLACK, font, ORANGE);
+		}, btnTex, BLACK, font, WHITE);
 
 	//---Botones manecilla pequeña
 	const float bottomClockSmallHandOffset = bottomClockBigHandOffset + 25.f;
 	const float smallBtnWidth = 30.f;
 	const float smallBtnHeight = 18.f;
-	Create<Button>("-", Rectangle{ centerX - smallBtnWidth, bottomClockSmallHandOffset, smallBtnWidth, smallBtnHeight }, [this] {
+	Create<Button>("-", Rectangle{ posX - smallBtnWidth, bottomClockSmallHandOffset, smallBtnWidth, smallBtnHeight }, [this] {
 		AudioManager::Instance()->PlaySound(_handsTickSFX);
 		_smallHand->SetRotationOverload(-30.f);
-		}, btnTex, BLACK, font, DARKGRAY);
-	Create<Button>("+", Rectangle{ centerX, bottomClockSmallHandOffset, smallBtnWidth, smallBtnHeight }, [this] {
+		}, btnTex, BLACK, font, WHITE);
+	Create<Button>("+", Rectangle{ posX, bottomClockSmallHandOffset, smallBtnWidth, smallBtnHeight }, [this] {
 		AudioManager::Instance()->PlaySound(_handsTickSFX);
 		_smallHand->SetRotationOverload(30.f);
-		}, btnTex, BLACK, font, DARKGRAY);
+		}, btnTex, BLACK, font, WHITE);
 
 	AssetManager* assets = AssetManager::Instance();
 
@@ -113,6 +115,8 @@ void Bar::OnExit() {
 
 void Bar::Draw()
 {
+	DrawTexturePro(_background, { 0, 0, (float)_background.width, (float)_background.height },
+		_backgroundHS, { 0, 0 }, 0.0f, WHITE);
 	Scene::Draw();
 
 	const std::string& act = DialogueManager::Instance()->GetActive();

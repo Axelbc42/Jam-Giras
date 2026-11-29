@@ -5,12 +5,22 @@
 #include "raylib.h"
 
 namespace Textures {
-	constexpr const char* BACKGROUND_PLAZA = "backgrounds/Plaza.png";
-	constexpr const char* BACKGROUND_MENU = "backgrounds/MenuBG.png";
-	constexpr const char* WALL = "backgrounds/Pared.png";
 
-	constexpr const char* ITEM_KEY_1 = "objects/key1.png";
-	constexpr const char* ITEM_KEY_2 = "objects/key2.png";
+	constexpr const char* BACKGROUND_BAR = "backgrounds/Bar.png";
+	constexpr const char* BACKGROUND_MENU = "backgrounds/MenuBG.png";
+
+	constexpr const char* BACKGROUND_PLAZA_DIA = "backgrounds/Plaza_day_1k.png";
+	constexpr const char* BACKGROUND_PLAZA_NOCHE = "backgrounds/Plaza_night_1k.png";
+	constexpr const char* BACKGROUND_FRONT_DIA = "backgrounds/Front_day_1k.png";
+	constexpr const char* BACKGROUND_FRONT_NOCHE = "backgrounds/Front_night_1k.png";
+	constexpr const char* BACKGROUND_LEFT_DIA = "backgrounds/Left_day_1k.png";
+	constexpr const char* BACKGROUND_LEFT_NOCHE = "backgrounds/Left_night_1k.png";
+	constexpr const char* BACKGROUND_RIGHT_DIA = "backgrounds/right_day_1k.png";
+	constexpr const char* BACKGROUND_RIGHT_NOCHE = "backgrounds/right_night_1k.png";
+	constexpr const char* WALL = "backgrounds/Brick_Wall.png";
+
+	constexpr const char* ITEM_KEY_1 = "objects/key1_small.png";
+	constexpr const char* ITEM_KEY_2 = "objects/key2_small.png";
 	constexpr const char* CLOSED_DOOR = "objects/closedDoor.png";
 	constexpr const char* OPENED_DOOR = "objects/openedDoor.png";
 	constexpr const char* CLOCK = "objects/clock.png";
@@ -88,6 +98,7 @@ namespace FileName {
 	constexpr const char* VALLE_2 = "Dialogos/VALLE_2.txt";
 	constexpr const char* VALLE_3 = "Dialogos/VALLE_3.txt";
 	constexpr const char* VALLE_4 = "Dialogos/VALLE_4.txt";
+	constexpr const char* VALLE_5 = "Dialogos/VALLE_5.txt";
 
 	constexpr const char* MAX_ESTRELLA_1 = "Dialogos/MAX_ESTRELLA_1.txt";
 	constexpr const char* MAX_ESTRELLA_2 = "Dialogos/MAX_ESTRELLA_2.txt";
@@ -95,6 +106,7 @@ namespace FileName {
 
 	constexpr const char* MANUEL_MURGUIA_1 = "Dialogos/MANUEL_MURGUIA_1.txt";
 	constexpr const char* MANUEL_MURGUIA_2 = "Dialogos/MANUEL_MURGUIA_2.txt";
+	constexpr const char* MANUEL_MURGUIA_3 = "Dialogos/MANUEL_MURGUIA_3.txt";
 
 	constexpr const char* FINAL_1 = "Final/FINAL_1.txt";
 	constexpr const char* FINAL_2 = "Final/FINAL_2.txt";
@@ -143,8 +155,7 @@ namespace FileName {
 	constexpr const char* ARISTA_2_3 = "Diario/ARISTA_ESPERPENTO_&_ESPEJOS.txt";
 
 	//Creditos
-	constexpr const char* CRED_ARTE = "Creditos/Arte y narrativa.txt";
-	constexpr const char* CRED_PROG = "Creditos/Programadores.txt";
+	constexpr const char* CRED_EQUIPO = "Creditos/Equipo.txt";
 	constexpr const char* CRED_DOMINIO = "Creditos/Dominio publico.txt";
 	constexpr const char* CRED_ASSETS = "Creditos/Assets de terceros.txt";
 
