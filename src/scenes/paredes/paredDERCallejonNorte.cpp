@@ -65,7 +65,7 @@ void paredDERCallejonNorte::Update(float dt)
 
 void paredDERCallejonNorte::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 

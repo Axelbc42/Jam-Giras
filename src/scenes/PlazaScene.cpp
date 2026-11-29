@@ -103,7 +103,7 @@ void PlazaScene::Update(float dt)
 
 void PlazaScene::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 

@@ -23,7 +23,7 @@ public:
 	virtual void DrawDebugUI() {}
 
 	virtual void OnEnter() {}
-	virtual void OnExit() {}
+	virtual void OnExit() { DialogueManager::Instance()->CloseAll(); } //Nos aseguramos de cerrar en todo
 
 	virtual void Release() {}
 

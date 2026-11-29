@@ -58,7 +58,7 @@ void HabitacionNoroeste::Update(float dt)
 
 void HabitacionNoroeste::OnExit()
 {
-	DialogueManager::Instance()->CloseAll();
+	Scene::OnExit();
 
 	if (SceneManager::Instance()->onDayState()) {
 
