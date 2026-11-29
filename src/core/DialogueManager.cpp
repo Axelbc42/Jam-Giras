@@ -101,6 +101,9 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::VENTANA_7, mainbox, 20.f, WHITE, DARKGRAY, BLACK, mainFont, "Hombre");
 
 	DialogueManager::Instance()->LoadDialogue(FileName::MIRROR_DIALOGUE, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Espejo", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_1, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
+	DialogueManager::Instance()->LoadDialogue(FileName::RELOJ_2, mainbox, 20.f, WHITE, GRAY, BLACK, mainFont, "Reloj", BLACK);
+	DialogueManager::Instance()->SetNext(FileName::RELOJ_1, FileName::RELOJ_2);
 
 	//Pop-ups Inventario
 	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
@@ -294,11 +297,9 @@ void DialogueManager::Close() {
 
 void DialogueManager::CloseAll() {
 	if (_active.empty()) return;
-	//Para que no muestre nada
-	_dialogues.at(_active)._next.clear();
-	_active.clear();
+	_lastActive = _active;  
+	_active.clear();      
 }
-
 void DialogueManager::Draw() {
 	if (_active.empty()) return;
 
