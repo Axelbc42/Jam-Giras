@@ -59,7 +59,7 @@ void SceneManager::DrawDebugUI()
 void SceneManager::Update(float dt)
 {
     if (!fading) {
-        if (IsKeyPressed(KEY_ESCAPE) && GetCurrenSceneName() != "Menu") {
+        if (IsKeyPressed(KEY_ESCAPE) && GetCurrenSceneName() != "Menu" && GetCurrenSceneName() != "Creditos") {
              if (!UIActive)
                 ChangeScene("PauseMenu");
              else {

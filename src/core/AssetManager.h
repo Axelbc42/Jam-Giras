@@ -120,7 +120,7 @@ namespace FileName {
 	//Creditos
 	constexpr const char* CRED_ARTE = "Creditos/Arte y narrativa.txt";
 	constexpr const char* CRED_PROG = "Creditos/Programadores.txt";
-	constexpr const char* CRED_DOMINIO = "Creditos/Dominio publico.txt";
+	constexpr const char* CRED_DOMINIO = "Creditos/Dominio público.txt";
 	constexpr const char* CRED_ASSETS = "Creditos/Assets de terceros.txt";
 
 	//Replicar lo de arriba aqui (para debug)

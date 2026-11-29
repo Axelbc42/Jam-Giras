@@ -14,6 +14,7 @@ void DialogueManager::Init() {
 
 	//--FUENTES-- ?
 	const Font mainFont = AssetManager::Instance()->GetFont(Fonts::MAIN);
+
 	//--CAJAS-- h,w,x,y
 	const float mboxWidth = GameConstants::kScreenWidth - 80.f;
 	const float mboxHeight = 140.f;
@@ -35,6 +36,12 @@ void DialogueManager::Init() {
 	const float diaryBoxWidth = GameConstants::kScreenWidth / 3.1;
 	const float diaryBoxHeight = GameConstants::kScreenHeight / 1.5f;
 	const Rectangle diaryInfoBox = createDialogueBox(diaryBoxWidth, diaryBoxHeight, GameConstants::kScreenWidth / 1.9f, GameConstants::kScreenHeight / 5);
+
+
+	const Rectangle creditsBox = createDialogueBox(500.f, 420.f, 390.f, 100.f);
+	const Color ink = { 40, 30, 60, 255 };
+	const Color paper = { 245, 241, 232, 255 };
+	const Color head = { 232, 225, 208, 255 };
 	
 	//--DIALOGOS--
 	//---Cargar todos los dialogos antes de usar---
@@ -112,6 +119,12 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_3, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
 	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_2_4, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
 
+
+	//Creditos
+	DialogueManager::Instance()->LoadDialogue(FileName::CRED_ARTE, creditsBox, 22.f, ink, head, paper, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::CRED_PROG, creditsBox, 22.f, ink, head, paper, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::CRED_DOMINIO, creditsBox, 22.f, ink, head, paper, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::CRED_ASSETS, creditsBox, 22.f, ink, head, paper, mainFont);
 
 	//--- Nombre de los archivos para el debug
 	const int n = sizeof(FileName::COLECCION_FILES) / sizeof(FileName::COLECCION_FILES[0]);
@@ -321,7 +334,7 @@ void DialogueManager::Draw() {
 	// Fondo de la scrollbar
 	DrawRectangleRec({ diagInf._scrollBar.x, diagInf._viewport.y, 4.f, diagInf._viewport.height }, DARKGRAY);
 	// Indicador
-	DrawRectangleRec(diagInf._scrollBar, GREEN);
+	DrawRectangleRec(diagInf._scrollBar, { 245, 241, 232, 255 }); //COLOR DE LA BARRA TIPO PAPEL (ANTES ERA UN VERDE FEO)
 }
 
 void DialogueManager::OpenText(const std::string& assetName) {
@@ -351,7 +364,7 @@ void DialogueManager::Update(float dt) {
 	}
 
 	//--- Posibilidad de cerrar el texto al clickar en pantalla (teniendo en cuenta la vent de imgui)
-	if (info._maxScroll == info._scrollY && !ImGui::GetIO().WantCaptureMouse) //estamos en el final del viewport
+	if (_closeOnClick && info._maxScroll == info._scrollY && !ImGui::GetIO().WantCaptureMouse) //estamos en el final del viewport
 		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
 			Close();
 		}
@@ -371,7 +384,7 @@ void DialogueManager::Update(float dt) {
 	float alpha = Lerp(0.95f, 0.90f, osc);
 
 	// Solo modulamos el alfa si el fondo no es transparente (los del diario usan BLANK)
-	if (info._box._bodyColor.a != 0) {
+	if (_closeOnClick && info._box._bodyColor.a != 0) { //en los creditos no hace falta que parpadee
 		if (info._maxScroll == info._scrollY) {
 			info._box._bodyColor.a = (unsigned char)(alpha * 255.f);
 		}

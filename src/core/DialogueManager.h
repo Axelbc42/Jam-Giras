@@ -24,6 +24,8 @@ public:
 	void Update(float dt);
 	void DrawDebugUI();
 
+	void SetCloseOnClick(bool b) { _closeOnClick = b; } //Esto es solo para los creditos
+
 	DialogueManager() = default;
 	~DialogueManager() = default;
 	DialogueManager(DialogueManager&) = delete;
@@ -78,5 +80,6 @@ private:
 	static constexpr float _VEL_OSC = 4.f;
 	std::unordered_map<std::string, DialogueInfo> _dialogues;
 	std::vector< std::string> _filesAvaibles;
+	bool _closeOnClick = true;
 };
 
