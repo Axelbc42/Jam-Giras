@@ -23,6 +23,13 @@ void paredIZCallejonEste::Init()
 		window->AddHoverDialogue(FileName::VENTANA_1);
 	}
 
+	Door* d = dm->GetDoor(0);
+	d->SetTexture(assets->GetTexture(Textures::CLOSED_DOOR));
+	d->SetOpenTex(assets->GetTexture(Textures::OPENED_DOOR));
+	d->SetScene("HabitacionNoreste");
+	d->SetRect(Rectangle{ 200.0f, 170.0f, 250.0f, 450.0f });
+	Adopt(d);
+
 	m_font = assets->GetFont(Fonts::MAIN);
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
 	_pared.SetRect(Rectangle{ 0, 0, GameConstants::kScreenWidth, GameConstants::kScreenHeight });
