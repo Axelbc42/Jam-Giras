@@ -4,7 +4,6 @@
 #include "../../entities/items/door.h"
 #include "../../entities/items/key.h"
 #include "../../core/DoorManager.h"
-#include "../../core/Inventory.h"
 #include "../../core/DialogueManager.h"
 #include "../../core/SceneManager.h"
 #include "imgui.h"
@@ -14,13 +13,16 @@ void paredDERCallejonOeste::Init()
 	AssetManager* assets = AssetManager::Instance();
 	DoorManager* dm = DoorManager::Instance();
 
-	if (bufon == nullptr)
+	if (silueta == nullptr)
 	{
-		bufon = Create<Clickable>();
-		bufon->SetTexture(assets->GetTexture(Textures::BUFON));
-		bufon->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
-		bufon->AddClickDialogue(FileName::BUFON_1);
+		silueta = Create<Clickable>();
+		silueta->SetTexture(assets->GetTexture(Textures::BUFON));
+		silueta->FitInside(Rectangle{ 760.0f, 380.0f, 500.0f, 350.0f });
+		silueta->AddClickDialogue(FileName::BUFON_1);
 	}
+
+	_bufon.SetTexture(assets->GetTexture(Textures::BUFON));
+	_bufon.FitInside(Rectangle{ 660.0f, 230.0f, 500.0f, 350.0f });
 
 	m_font = assets->GetFont(Fonts::MAIN);
 	_pared.SetTexture(AssetManager::Instance()->GetTexture(Textures::WALL));
@@ -30,12 +32,11 @@ void paredDERCallejonOeste::Init()
 
 void paredDERCallejonOeste::OnEnter()
 {
-
 	if (SceneManager::Instance()->onDayState()) {
-		bufon->SetActive(true);
+		silueta->SetActive(true);
 	}
 	else {
-		bufon->SetActive(false);
+		silueta->SetActive(false);
 	}
 }
 
@@ -61,6 +62,12 @@ void paredDERCallejonOeste::Draw()
 	_pared.Draw();
 	Scene::Draw();
 
+	const std::string& act = DialogueManager::Instance()->GetActive();
+	if (act == FileName::BUFON_1 || act == FileName::BUFON_2 ||
+		act == FileName::BUFON_3 || act == FileName::BUFON_4) {
+		_bufon.Draw();
+	}
+
 }
 
 void paredDERCallejonOeste::Release()
@@ -73,10 +80,10 @@ void paredDERCallejonOeste::DrawDebugUI()
 	ImGui::Separator();
 	ImGui::Text("Plaza");
 
-	Rectangle r = bufon->GetRect();
+	Rectangle r = silueta->GetRect();
 	ImGui::DragFloat("x", &r.x, 1.0f);
 	ImGui::DragFloat("y", &r.y, 1.0f);
 	ImGui::DragFloat("ancho", &r.width, 1.0f, 10.0f, 1280.0f);
 	ImGui::DragFloat("alto", &r.height, 1.0f, 10.0f, 720.0f);
-	bufon->SetRect(r);
+	silueta->SetRect(r);
 }

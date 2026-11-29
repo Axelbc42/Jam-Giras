@@ -17,6 +17,7 @@ public:
 	void OpenText(const std::string& fileName);
 	void SetNext(const std::string& from, const std::string& to);
 	bool isActive() const { return !_active.empty(); }
+	const std::string& GetActive() const { return _active; }
 	void Close();
 	void CloseAll(); //PROVISIONAL
 	void Draw(); //La key
