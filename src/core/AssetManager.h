@@ -15,6 +15,7 @@ namespace Textures {
 	constexpr const char* CLOCK = "objects/clock.png";
 	constexpr const char* HAND = "objects/hand.png";
 
+	constexpr const char* COMPLETE_MIRROR = "sprites/mirror.png";
 	constexpr const char* MIRROR_1 = "sprites/mirror1.png";
 	constexpr const char* MIRROR_2 = "sprites/mirror2.png";
 	constexpr const char* MIRROR_3 = "sprites/mirror3.png";

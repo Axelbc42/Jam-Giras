@@ -146,6 +146,12 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\scenes\paredes\paredDERCallejonEste.cpp" />
+    <ClCompile Include="src\scenes\paredes\paredIZCallejonEste.cpp" />
+    <ClCompile Include="src\scenes\paredes\paredDERCallejonOeste.cpp" />
+    <ClCompile Include="src\scenes\paredes\paredIZCallejonOeste.cpp" />
+    <ClCompile Include="src\scenes\paredes\paredDERCallejonNorte.cpp" />
+    <ClCompile Include="src\scenes\paredes\paredIZCallejonNorte.cpp" />
     <ClCompile Include="src\scenes\Creditos.cpp" />
     <ClCompile Include="src\utilities\OptionsPanel.cpp" />
     <ClCompile Include="src\core\DiaryManager.cpp" />
@@ -180,6 +186,12 @@
     <ClCompile Include="src\utilities\CursorState.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\scenes\paredes\paredDERCallejonEste.h" />
+    <ClInclude Include="src\scenes\paredes\paredIZCallejonEste.h" />
+    <ClInclude Include="src\scenes\paredes\paredDERCallejonOeste.h" />
+    <ClInclude Include="src\scenes\paredes\paredIZCallejonOeste.h" />
+    <ClInclude Include="src\scenes\paredes\paredDERCallejonNorte.h" />
+    <ClInclude Include="src\scenes\paredes\paredIZCallejonNorte.h" />
     <ClInclude Include="src\core\DiaryManager.h" />
     <ClInclude Include="src\entities\Button.h" />
     <ClInclude Include="src\scenes\Bar.h" />

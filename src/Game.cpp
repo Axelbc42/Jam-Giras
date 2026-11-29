@@ -24,6 +24,14 @@
 #include "scenes/Creditos.h"
 #include "scenes/puzzles/MirrorPuzzle.h"
 
+#include "scenes/paredes/paredDERCallejonNorte.h"
+#include "scenes/paredes/paredIZCallejonNorte.h"
+#include "scenes/paredes/paredDERCallejonOeste.h"
+#include "scenes/paredes/paredIZCallejonOeste.h"
+#include "scenes/paredes/paredDERCallejonEste.h"
+#include "scenes/paredes/paredIZCallejonEste.h"
+
+
 #include "utilities/CursorState.h"
 
 Game* Game::s_instance = nullptr;
@@ -116,9 +124,19 @@ void Game::initGame()
 
 	SceneManager::Instance()->AddScene(new MainMenu("Menu"));
 	SceneManager::Instance()->AddScene(new PlazaScene("Plaza"));
+
 	SceneManager::Instance()->AddScene(new CallejonOeste("CallejonOeste"));
+	SceneManager::Instance()->AddScene(new paredDERCallejonOeste("DERCallejonOeste"));
+	SceneManager::Instance()->AddScene(new paredIZCallejonOeste("IZCallejonOeste"));
+
 	SceneManager::Instance()->AddScene(new CallejonEste("CallejonEste"));
+	SceneManager::Instance()->AddScene(new paredDERCallejonEste("DERCallejonEste"));
+	SceneManager::Instance()->AddScene(new paredIZCallejonEste("IZCallejonEste"));
+
 	SceneManager::Instance()->AddScene(new CallejonNorte("CallejonNorte"));
+	SceneManager::Instance()->AddScene(new paredDERCallejonNorte("DERCallejonNorte"));
+	SceneManager::Instance()->AddScene(new paredIZCallejonNorte("IZCallejonNorte"));
+
 	SceneManager::Instance()->AddScene(new PuertaBar("PuertaBar"));
 	SceneManager::Instance()->AddScene(new Bar("Bar"));
 	SceneManager::Instance()->AddScene(new PauseMenu("PauseMenu"));
@@ -130,9 +148,11 @@ void Game::initGame()
 
 	NavigationManager::Instance()->AddAdjacents("Menu", { "", "", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Plaza", { "CallejonNorte", "PuertaBar", "CallejonOeste", "CallejonEste" });
-	NavigationManager::Instance()->AddAdjacents("CallejonOeste", { "", "Plaza", "", "" });
-	NavigationManager::Instance()->AddAdjacents("CallejonEste", { "", "Plaza", "", "" });
-	NavigationManager::Instance()->AddAdjacents("CallejonNorte", { "", "Plaza", "", "" });
+
+	NavigationManager::Instance()->AddAdjacents("CallejonOeste", { "", "Plaza", "IZCallejonOeste", "DERCallejonOeste" });
+	NavigationManager::Instance()->AddAdjacents("CallejonEste", { "", "Plaza", "DERCallejonEste", "IZCallejonEste" });
+	NavigationManager::Instance()->AddAdjacents("CallejonNorte", { "", "Plaza", "IZCallejonNorte", "DERCallejonNorte" });
+
 	NavigationManager::Instance()->AddAdjacents("PuertaBar", { "", "Plaza", "", "" });
 	NavigationManager::Instance()->AddAdjacents("Bar", { "", "Plaza", "MirrorPuzzle", "" });
 	NavigationManager::Instance()->AddAdjacents("MirrorPuzzle", { "", "", "", "Bar" });

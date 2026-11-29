@@ -62,8 +62,10 @@ void SceneManager::Update(float dt)
         if (IsKeyPressed(KEY_ESCAPE) && GetCurrenSceneName() != "Menu") {
              if (!UIActive)
                 ChangeScene("PauseMenu");
-            else
+             else {
                 ChangeToLastScene();
+                DialogueManager::Instance()->Close();
+             }
             ChangeUIActive();
         }
     }

@@ -52,15 +52,15 @@ void DialogueManager::Init() {
 	DialogueManager::Instance()->LoadDialogue(FileName::NPC_1, mainbox, 20.f, WHITE, PINK, BLACK);
 
 	//Pop-ups Inventario
-	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::KEY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont, "LLAVE MISTERIOSA");
 	DialogueManager::Instance()->LoadDialogue(FileName::DIARY_INFO, inventoryInfoBox, 18.f, WHITE, BLANK, DARKBROWN, mainFont);
 
 	//Pop-ups Diario
-	DialogueManager::Instance()->LoadDialogue(FileName::LUCES_DE_BOHEMIA_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::CONTEXTO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::ESPERPENTO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::ESPEJOS_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
-	DialogueManager::Instance()->LoadDialogue(FileName::CANOURO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
+	DialogueManager::Instance()->LoadDialogue(FileName::LUCES_DE_BOHEMIA_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "LUCES DE BOHEMIA");
+	DialogueManager::Instance()->LoadDialogue(FileName::CONTEXTO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "CONTEXTO");
+	DialogueManager::Instance()->LoadDialogue(FileName::ESPERPENTO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "EL ESPERPENTO");
+	DialogueManager::Instance()->LoadDialogue(FileName::ESPEJOS_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "ESPEJOS");
+	DialogueManager::Instance()->LoadDialogue(FileName::CANOURO_INFO, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont, "CANOURO");
 
 	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_1, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
 	DialogueManager::Instance()->LoadDialogue(FileName::ARISTA_0_2, diaryInfoBox, 18.f, DARKBROWN, BLANK, BLANK, mainFont);
@@ -103,18 +103,24 @@ DialogueManager* DialogueManager::Instance() {
 }
 
 void DialogueManager::LoadDialogue(const std::string fileName, Rectangle box, float fontSize,
-	Color textColor, Color headerColor, Color bodyColor, Font font) {
+	Color textColor, Color headerColor, Color bodyColor, Font font, const std::string& title) {
 	assert(AssetManager::Instance()); //tiene que existir antes, sino lo crea in situ?, no estoy seguro
 	if (_dialogues.count(fileName)) return; //Si ya existe nada
 
-	//Todo el texto del archivo
 	const std::string content = AssetManager::Instance()->GetText(fileName);
-
 	DialogueInfo info;
-
 	info._fileName = fileName;
+
+	if (!title.empty()) {
+		info._title = title;                                  
+	}
+	else {
+		std::string titNoExt = fileName;
+		info._title = titNoExt.erase(titNoExt.length() - 4);   
+	}
+
+	info._content = content;
 	std::string titNoExt = fileName;
-	info._title = titNoExt.erase(titNoExt.length() - 4); //para quitar el ".txt"
 	info._content = content;
 	BoxInfo b{ box ,headerColor, bodyColor };
 	info._box = b;

@@ -38,6 +38,8 @@ public:
 	void ClearHover() { SetHovered(false); }
 
 	void Update(float dt) override {
+		if (!m_active) return;
+
 		GameObject::Update(dt);
 
 		const bool imguiCapturaRaton = ImGui::GetIO().WantCaptureMouse;
