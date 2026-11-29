@@ -243,7 +243,8 @@ void Game::draw() //Imp mantener este orden
 	}
 	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" &&
 		SceneManager::Instance()->GetCurrenSceneName() != "Creditos" &&
-		SceneManager::Instance()->GetLastSceneName() != "Creditos")
+		SceneManager::Instance()->GetLastSceneName() != "Creditos" && 
+		SceneManager::Instance()->GetLastSceneName() != "MirrorPuzzle")
 		Inventory::Instance()->Draw();
 
 	DialogueManager::Instance()->Draw();
