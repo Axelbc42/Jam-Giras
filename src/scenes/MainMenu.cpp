@@ -22,6 +22,8 @@ void MainMenu::Init()
 	Sound click = _clickSound;
 	float miniOffsetX = 30.0f;
 
+	//Titulo
+
 	// Botones del menu
 	Vector2 d;
 	d = MeasureTextEx(m_font, "JUGAR", size, 2.f);
@@ -94,6 +96,10 @@ void MainMenu::Draw()
 		Vector2 t = MeasureTextEx(m_font, "OPCIONES", 44.f, 2.f);
 		float tx = 470 + (340 - t.x) / 2.f;
 		DrawTextEx(m_font, "OPCIONES", Vector2{ tx, 214 }, 44.f, 2.f, _inkP);
+	}
+	else {
+
+		DrawTextEx(m_font, tData._titulo, tData._pos, tData._tSize, tData._spacing, tData._colorT); //Titulo
 	}
 
 	Scene::Draw();
