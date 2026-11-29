@@ -1,0 +1,45 @@
+[Config]
+1.- Compilar en Release | x64: Generar > Recompilar GIRAS. El .exe queda en x64/Release/GIRAS.exe
+    (NO subir nunca la build Debug).
+2.- En Propiedades del proyecto > Eventos de compilación > Evento posterior a la compilación
+    hay un comando que copia los assets actualizados junto al .exe:
+        xcopy /E /I /Y "$(ProjectDir)assets" "$(OutDir)assets"
+3.- GAME_RELEASE se activa solo: GameConstants.h lo define cuando existe NDEBUG (Release).
+    Con él, el juego arranca en pantalla completa sin bordes y sin panel de depuración (F1).
+4.- Biblioteca en tiempo de ejecución: dejar en /MD (DLL multiproceso). NO cambiar a /MT:
+    nuestro raylib.lib está compilado con /MD y da errores de enlazado (símbolos __imp_ sin resolver).
+5.- raylib, ImGui y rlImGui van dentro del .exe (raylib enlazada de forma estática).
+    El raylib.dll que hay en lib/ no se usa ni se reparte.
+
+[Uso]
+.- Ejecutar el .bat de la raíz de la solución. Genera la carpeta dist/ (carpeta temporal de montaje,
+   se puede borrar) y el zip GIRAS_win64.zip.
+.- El zip debe contener solo:
+       GIRAS/
+       ├── GIRAS.exe
+       └── assets/
+   No incluir .pdb, .ilk, .obj, imgui.ini, src, lib, .git ni .vs.
+.- El AssetManager busca "assets/" relativa al directorio de trabajo, así que el .exe y la
+   carpeta assets deben ir juntos.
+
+[Probar la build como un jugador]
+1.- Descomprimir el zip en una ruta SIN relación con el proyecto (p. ej. C:\Pruebas\). El AssetManager
+    también busca ../assets/, y si estuviera dentro del proyecto podría encontrar los assets del repo
+    y ocultar errores.
+2.- Ejecutar con doble clic desde la carpeta extraída (nunca desde dentro del zip sin extraer).
+3.- Prueba definitiva: Windows Sandbox (Windows limpio, sin Visual C++ Redistributable).
+    Si arranca ahí, arranca en cualquier PC.
+4.- Comprobar dependencias: dumpbin /dependents "ruta\GIRAS.exe"
+    Esperado: WINMM, GDI32, SHELL32, KERNEL32, USER32, IMM32, MSVCP140, VCRUNTIME140,
+    VCRUNTIME140_1 y api-ms-win-crt-*. No debe aparecer raylib.dll.
+
+[Notas para el itch.io]
+.- Dependencias: poner en la descripción de la página:
+   "Si al abrir el juego falta un archivo VCRUNTIME140.dll o MSVCP140.dll, instala el
+   Visual C++ Redistributable: https://aka.ms/vs/17/release/vc_redist.x64.exe"
+   (ese enlace descarga siempre la última versión, que es la que necesita un exe compilado
+   con un Visual Studio reciente).
+.- Windows puede mostrar SmartScreen ("Windows protegió su PC") porque el .exe no está firmado:
+   Más información > Ejecutar de todas formas. Avisarlo también en la descripción.
+.- Antivirus como Norton pueden analizar el .exe al ejecutarlo; no es un problema del juego.
+.- Subir el zip como proyecto "Downloadable" y marcar la casilla de Windows.

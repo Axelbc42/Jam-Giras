@@ -110,6 +110,7 @@ bool Game::initWindow()
 	SetTargetFPS(60);
 	SetMouseCursor(MOUSE_CURSOR_DEFAULT);
 	rlImGuiSetup(true);
+	ImGui::GetIO().IniFilename = nullptr;
 	m_windowReady = true;
 	return true;
 }
@@ -214,13 +215,13 @@ void Game::draw() //Imp mantener este orden
 	// El juego, a la textura de 1280x720
 	BeginTextureMode(m_target);
 	ClearBackground(Color{ 40, 44, 52, 255 });
-	BeginMode2D(Camera2D{ {0, 0}, {0, 0}, 0.f, m_renderScale });
+	BeginMode2D(Camera2D{ { 0, 0 },{ 0, 0 }, 0.f, m_renderScale });
 
 	SceneManager::Instance()->Draw();
 	if (!SceneManager::Instance()->IsFading()) {
 		NavigationManager::Instance()->Draw();
 	}
-	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" && 
+	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" &&
 		SceneManager::Instance()->GetCurrenSceneName() != "Creditos" &&
 		SceneManager::Instance()->GetLastSceneName() != "Creditos")
 		Inventory::Instance()->Draw();
