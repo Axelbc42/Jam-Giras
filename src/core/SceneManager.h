@@ -26,6 +26,8 @@ public:
 
 	void ChangeUIActive() { UIActive = !UIActive; }
 	bool IsFading() const { return fading; }
+	bool IsTutorialing() const { return tutorial; }
+	void SetTutorialing(bool t) { tutorial = t; }
 	std::string GetCurrenSceneName();
 	std::string GetLastSceneName();
 
@@ -53,6 +55,7 @@ private:
 
 	bool UIActive = false;
 
+	bool tutorial = true;
 	bool fading = false;
 	float timer = 0.f;
 	const float FADING_TIME = 1.5f;

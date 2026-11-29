@@ -128,7 +128,7 @@ void Game::initGame()
 
 	SceneManager::Instance();
 	NavigationManager::Instance()->Init();
-	DialogueManager::Instance()->Init(); //Cargan los textos etc
+	DialogueManager::Instance()->Init();
 	DoorManager::Instance()->Init();
 	Inventory::Instance()->Init();
 
@@ -231,7 +231,7 @@ void Game::draw() //Imp mantener este orden
 	BeginMode2D(Camera2D{ { 0, 0 },{ 0, 0 }, 0.f, m_renderScale });
 
 	SceneManager::Instance()->Draw();
-	if (!SceneManager::Instance()->IsFading()) {
+	if (!SceneManager::Instance()->IsFading() && !SceneManager::Instance()->IsTutorialing()) {
 		NavigationManager::Instance()->Draw();
 	}
 	if (SceneManager::Instance()->GetCurrenSceneName() != "Menu" &&
